@@ -51,6 +51,7 @@ export const pieces = [
 ];
 
 export const digests = [
+  { date: "2026-11-29", title: "The Bill Ryan Digest (11-29-2026)", dek: "A Home for the Work and The Long Table: two places built to hold what matters, and the first Advent door on Tuesday. Pass the first dish to the person you understand least.", url: `${SUBSTACK}/p/the-bill-ryan-digest-11-29-2026` },
   { date: "2026-11-22", title: "The Bill Ryan Digest (11-22-2026)", dek: "The Strength to Extend Grace and When No One Is Around: grace given to others, and grace given to ourselves, with both meanings of the word at the Thanksgiving table.", url: `${SUBSTACK}/p/the-bill-ryan-digest-11-22-2026` },
   { date: "2026-11-15", title: "The Bill Ryan Digest (11-15-2026)", dek: "The Quiet Suit, The Eleventh Hour and Bitchin' & Moanin', with Quiet Power and the new site. Make one small change before next Sunday.", url: `${SUBSTACK}/p/the-bill-ryan-digest-11-15-2026` },
   { date: "2026-11-08", title: "The Bill Ryan Digest (11-08-2026)", dek: "Reverence Is Mindfulness and One Small, Brave Thing. Most of what we get wrong, we get wrong by not looking twice.", url: `${SUBSTACK}/p/the-bill-ryan-digest-11-08-2026` },
