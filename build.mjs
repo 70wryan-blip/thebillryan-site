@@ -85,7 +85,7 @@ const bookCover = (b, size = "") => {
 };
 
 const bookCard = (b) => {
-  const link = b.forthcoming ? `<span class="muted">In progress</span>`
+  const link = b.forthcoming ? `<span class="muted">Forthcoming</span>`
     : `<a class="text-link" href="${b.url}">${b.linkLabel || "Paperback on Amazon"}</a>`;
   const more = b.page ? ` <a class="text-link" href="${b.page}">The book page and club questions</a>` : "";
   return `<article class="book">

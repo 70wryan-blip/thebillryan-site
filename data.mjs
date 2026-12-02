@@ -71,7 +71,7 @@ export const bookGroups = [
   {
     name: "Purpose and the interior life",
     books: [
-      { cover: "covers/the-architecture-of-why.jpg", title: "The Architecture of Why", sub: "Designing Purpose That Holds Under Pressure (forthcoming)", year: null, color: null, line: "The third book of the Why trilogy: protecting your why with architecture.", forthcoming: true },
+      { cover: "covers/the-architecture-of-why.jpg", title: "The Architecture of Why", sub: "Designing Purpose That Holds Under Pressure", year: null, color: null, line: "The third book of the Why trilogy: protecting your why with architecture.", forthcoming: true },
       { cover: "covers/the-fulfillment-curve.jpg", title: "The Fulfillment Curve", sub: "Reclaiming Peace in a World That Wants More", year: 2025, color: "#2C5D59", line: "Moving past achievement into alignment.", url: amazon("B0GJ5932C5") },
       { cover: "covers/building-the-rich-life.jpg", title: "Building the Rich Life", sub: "Daily Meditations for a Year of Meaning", year: 2025, color: "#787A42", line: "365 daily meditations on stillness, discernment, and intentional choice.", url: amazon("B0G4QLVD9X") },
       { cover: "covers/fix-your-why.jpg", title: "Fix Your Why", sub: "Creating Worthy Goals to Align Your Purpose", year: 2023, color: "#D1531F", line: "The first one. A systems approach to purpose, discipline, and aligned execution.", url: amazon("1961074079") },
