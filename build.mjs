@@ -58,7 +58,7 @@ ${body}
   <div class="wrap foot-grid">
     <div>
       <p class="foot-mark"><a href="index.html">Bill Ryan</a></p>
-      <p class="foot-line">What are we building. And what is it doing to us?</p>
+      <p class="foot-line">What are we building? And what is it doing to us?</p>
     </div>
     <nav aria-label="Footer">
       <a href="${D.SUBSTACK}">Substack</a>
@@ -134,7 +134,7 @@ pages.push({
   body: `<section class="hero wrap">
   <div class="hero-text">
     ${scaleBar("Author &middot; Speaker &middot; Builder")}
-    <h1>What are we building. And what is it doing to us?</h1>
+    <h1>What are we building? And what is it doing to us?</h1>
     <p class="lede">I grew up in a homebuilding family in Chicago and have spent a career building homes. Now I write every day about the ideas that connect the built world to the lived one, at every scale: the person, the home, the street and the country.</p>
     <p class="hero-actions"><a class="btn" href="letter.html">Get the Sunday letter</a><a class="btn ghost-btn" href="speaking.html">Book Bill to speak</a></p>
   </div>
