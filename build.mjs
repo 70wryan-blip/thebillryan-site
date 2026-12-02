@@ -77,7 +77,7 @@ ${body}
 const scaleBar = (label) => `<p class="eyebrow">${label}</p>`;
 
 const bookCover = (b, size = "") => {
-  if (b.forthcoming) {
+  if (b.forthcoming && !b.cover) {
     return `<div class="cover ghost ${size}" aria-hidden="true"><span class="cover-title">${esc(b.title)}</span><span class="cover-author">Forthcoming</span></div>`;
   }
   if (b.cover) return `<img class="cover-img ${size}" src="${b.cover}" alt="Cover of ${esc(b.title)}" width="480" height="720" loading="lazy">`;
