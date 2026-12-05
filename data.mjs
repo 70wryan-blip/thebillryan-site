@@ -37,6 +37,7 @@ export const lenses = [
 
 // Newest first. From the Chronicle; Digests are listed on the Letter page.
 export const pieces = [
+  { date: "2026-12-05", title: "Newness Was Not the Objective", dek: "We confuse change with improvement. Better is a judgment against purpose.", lens: "The Interior", url: `${SUBSTACK}/p/newness-was-not-the-objective` },
   { date: "2026-12-03", title: "Better Has No Meaning Without a Reference Point", dek: "Before we can get better, we have to decide what better is measured against.", lens: "The Interior", url: `${SUBSTACK}/p/better-has-no-meaning-without-a-reference` },
   { date: "2026-11-25", title: "The Long Table", dek: "The smallest unit of the Republic has too many chairs and not enough elbow room.", lens: "The Republic", url: `${SUBSTACK}/p/the-long-table` },
   { date: "2026-11-24", title: "A Home for the Work", dek: "thebillryan.com is rebuilt. Here is what you will find there.", lens: "", url: `${SUBSTACK}/p/a-home-for-the-work` },
