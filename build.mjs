@@ -88,13 +88,14 @@ const bookCard = (b) => {
   const link = b.forthcoming ? `<span class="muted">Forthcoming</span>`
     : `<a class="text-link" href="${b.url}">${b.linkLabel || "Paperback on Amazon"}</a>`;
   const more = b.page ? ` <a class="text-link" href="${b.page}">The book page and club questions</a>` : "";
+  const work = b.work ? ` <a class="text-link" href="${b.work}">Reader resources (coming soon)</a>` : "";
   return `<article class="book">
   ${b.page ? `<a href="${b.page}" class="cover-link">${bookCover(b)}</a>` : bookCover(b)}
   <div class="book-body">
     <h3>${b.page ? `<a href="${b.page}">${esc(b.title)}</a>` : esc(b.title)}${b.isNew ? ' <span class="tag">New</span>' : ""}</h3>
     <p class="book-sub">${esc(b.sub)}${b.year ? ` &middot; ${b.year}` : ""}</p>
     <p>${esc(b.line)}</p>
-    <p class="book-links">${link}${more}</p>
+    <p class="book-links">${link}${more}${work}</p>
   </div>
 </article>`;
 };
@@ -470,6 +471,39 @@ pages.push({
   <p>Writing is how I examine these beliefs, refine them, and test them against reality. Sometimes it is how I find out I was wrong.</p>
   <p class="hero-actions"><a class="btn" href="speaking.html#inquiry">Book Bill to speak</a><a class="btn ghost-btn" href="${D.LINKEDIN}">LinkedIn</a></p>
 </section>`,
+});
+
+// ---------- The Architecture of Why: reader resources (coming soon). Printed in the book as thebillryan.com/the-work.
+pages.push({
+  file: "the-work.html",
+  title: "Continuing the Work | The Architecture of Why | Bill Ryan",
+  description: "Surveys, worksheets and the Working Set of Drawings for readers of The Architecture of Why. Opening with the book.",
+  body: `<section class="wrap page-head">
+  ${scaleBar("The Architecture of Why &middot; Coming soon")}
+  <h1>Continuing the Work</h1>
+  <p class="lede">A place for readers of <em>The Architecture of Why</em> to do the work the book introduces: the surveys, the worksheets, and the Working Set of Drawings for the architecture of your own life.</p>
+</section>
+<section class="wrap section">
+  <div class="rooms">
+    <div><h3>01 &middot; The Preliminary Assessment</h3><p>Examine what you have built, and carry forward what it taught you.</p></div>
+    <div><h3>02 &middot; The Site Plan</h3><p>Your ground: resources, obligations, existing architecture, and the limits of your authority.</p></div>
+    <div><h3>03 &middot; Design Intent</h3><p>What better means within the larger design of your life.</p></div>
+    <div><h3>04 &middot; The Foundation</h3><p>The values and commitments that will govern the design.</p></div>
+    <div><h3>05 &middot; The Renovation Plan</h3><p>What to cultivate, what to reshape, and what to release.</p></div>
+    <div><h3>The Blueprint</h3><p>The five drawings coordinated into one design, dated, and kept where you can return to it.</p></div>
+  </div>
+  <p class="muted">The resources open with the book. Access is free and needs only your email address.</p>
+</section>
+<div class="wrap">${form({
+    id: "the-work", kind: "AOW resources waitlist",
+    heading: "Tell me when it opens",
+    intro: "Leave your email and I will let you know when the drawings and worksheets are ready.",
+    fields: [
+      { name: "name", label: "Your name", required: true },
+      { name: "email", label: "Email", type: "email", required: true },
+    ],
+    button: "Notify me",
+  })}</div>`,
 });
 
 // Links that leave the site open in a new tab (Bill, 11/15).
