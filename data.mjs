@@ -37,6 +37,7 @@ export const lenses = [
 
 // Newest first. From the Chronicle; Digests are listed on the Letter page.
 export const pieces = [
+  { date: "2026-12-09", title: "The Metrics Are the Metrics", dek: "Conviction does not relieve us of the evidence. The evidence does not tell us what to fix.", lens: "The Interior", url: `${SUBSTACK}/p/the-metrics-are-the-metrics` },
   { date: "2026-12-07", title: "We Improve the Rooms Without Examining the Floor Plan", dek: "There is a difference between improving the dining room and asking whether you need one.", lens: "The Interior", url: `${SUBSTACK}/p/we-improve-the-rooms-without-examining` },
   { date: "2026-12-05", title: "Newness Was Not the Objective", dek: "We confuse change with improvement. Better is a judgment against purpose.", lens: "The Interior", url: `${SUBSTACK}/p/newness-was-not-the-objective` },
   { date: "2026-12-03", title: "Better Has No Meaning Without a Reference Point", dek: "Before we can get better, we have to decide what better is measured against.", lens: "The Interior", url: `${SUBSTACK}/p/better-has-no-meaning-without-a-reference` },
