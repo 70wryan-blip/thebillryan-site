@@ -1,6 +1,10 @@
 // Static site generator for thebillryan.com. No dependencies.
 // Usage: node build.mjs  ->  writes dist/
-import { mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+// A fingerprint of each asset's contents, so a browser fetches the new file whenever it changes (12/9/2026).
+const ver = (f) => createHash("sha1").update(readFileSync(new URL(`./assets/${f}`, import.meta.url))).digest("hex").slice(0, 8);
+const V = { css: ver("style.css"), js: ver("site.js") };
 import * as D from "./data.mjs";
 
 const OUT = "dist";
@@ -40,7 +44,7 @@ function page({ file, title, description, body }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=${V.css}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,7 +73,7 @@ ${body}
   </div>
   <div class="wrap foot-small">&copy; 2026 Bill Ryan &middot; LiveForward Publishing</div>
 </footer>
-<script src="site.js"></script>
+<script src="site.js?v=${V.js}"></script>
 </body>
 </html>`;
 }
