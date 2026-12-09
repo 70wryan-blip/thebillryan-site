@@ -43,7 +43,7 @@
       submit.disabled = true;
       fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
-        .then(function () { form.reset(); status.textContent = "Thank you. Bill will reply by email."; status.classList.add("ok"); })
+        .then(function () { form.reset(); status.textContent = form.getAttribute("data-kind") === "AOW resources waitlist" ? "You are on the list. I will let you know when the drawings and worksheets open." : "Thank you. Bill will reply by email."; status.classList.add("ok"); })
         .catch(function () { status.textContent = "That did not send. Please try again in a minute."; status.classList.add("err"); })
         .then(function () { submit.disabled = false; });
     });
