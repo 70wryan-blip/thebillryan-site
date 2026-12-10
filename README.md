@@ -18,3 +18,9 @@ Static site for Bill Ryan. No framework and no dependencies: `node build.mjs` tu
 5. Domains: add `thebillryan.com` and `www.thebillryan.com` in Vercel. The registrar is **Network Solutions**. In its DNS settings, change only two records, using the exact values Vercel's domain card shows: the A record for `@` and the CNAME for `www`. Delete any old A or AAAA records for `@`. **Leave the MX and other email records alone**, because email for thebillryan.com runs on the same domain. Keep nameservers at Network Solutions. WordPress retires when the new site answers.
 
 Built 11/14/2026.
+
+## Search and analytics (12/10/2026)
+
+- **Google Search Console** (bill@thebillryan.com) owns https://www.thebillryan.com/, verified by `assets/googlea3102effd13eef10.html`. **Do not delete that file**; Google rechecks it, and removing it un-verifies the site. The sitemap (`/sitemap.xml`, built by `build.mjs`) is submitted there.
+- **Vercel Web Analytics** is enabled on the thebillryan-site project. Every page loads `/_vercel/insights/script.js` (cookieless, no consent banner needed).
+- Each page carries a canonical address, a 1200x630 share image (`assets/og/`, made by `cardgen.py` in the Chief of Staff workspace) and schema.org data for Bill and the books.
