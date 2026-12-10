@@ -29,7 +29,33 @@ const NAV = [
   ["about.html", "About"],
 ];
 
+// Search and sharing (12/10/2026, Bill: "TBR site: SEO? Metrics?").
+const ORIGIN = "https://www.thebillryan.com";
+const cleanPath = (file) => file === "index.html" ? "/" : "/" + file.replace(/\.html$/, "");
+const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg" };
+const PERSON = {
+  "@type": "Person", "@id": `${ORIGIN}/#bill`, name: "Bill Ryan", url: `${ORIGIN}/`,
+  image: `${ORIGIN}/photos/bill-portrait.jpg`, jobTitle: "Author, speaker and builder",
+  sameAs: [D.SUBSTACK, D.LINKEDIN, "https://www.instagram.com/thebillryan/"],
+};
+const bookLd = (b) => ({
+  "@type": "Book", name: b.title, ...(b.sub ? { alternativeHeadline: b.sub } : {}),
+  author: { "@id": `${ORIGIN}/#bill` }, ...(b.year ? { datePublished: String(b.year) } : {}),
+  ...(b.cover ? { image: `${ORIGIN}/${b.cover}` } : {}), ...(b.line ? { description: b.line } : {}),
+  url: b.page ? `${ORIGIN}${cleanPath(b.page.split("#")[0])}` : (b.url || `${ORIGIN}/books`),
+  ...(b.url && b.url.includes("amazon.com") ? { sameAs: b.url } : {}),
+});
+function structuredData(file) {
+  const graph = [PERSON];
+  if (file === "index.html") graph.push({ "@type": "WebSite", "@id": `${ORIGIN}/#site`, name: "Bill Ryan", url: `${ORIGIN}/`, publisher: { "@id": `${ORIGIN}/#bill` } });
+  if (file === "books.html") graph.push(...D.bookGroups.flatMap((g) => g.books).filter((b) => !b.forthcoming).map(bookLd));
+  if (file === "the-quiet-suit.html") graph.push(bookLd(D.bookGroups[0].books[0]));
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}
+
 function page({ file, title, description, body }) {
+  const url = ORIGIN + cleanPath(file);
+  const img = `${ORIGIN}/${OG_IMAGE[file] || "og/og-default.jpg"}`;
   const nav = NAV.map(([href, label]) =>
     `<a href="${href}"${href === file ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   return `<!DOCTYPE html>
@@ -41,6 +67,21 @@ function page({ file, title, description, body }) {
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+<meta property="og:url" content="${url}">
+<meta property="og:type" content="${file === "the-quiet-suit.html" ? "book" : "website"}">
+<meta property="og:site_name" content="Bill Ryan">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${img}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">${structuredData(file)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -514,4 +555,12 @@ pages.push({
 const newTab = (html) => html.replace(/<a ((?:(?!target=)[^>])*?)href="(https?:\/\/(?!(?:www\.)?thebillryan\.com)[^"]+)"/g, '<a $1href="$2" target="_blank" rel="noopener"');
 for (const p of pages) writeFileSync(`${OUT}/${p.file}`, newTab(page(p)));
 cpSync("assets", OUT, { recursive: true });
+// Sitemap and robots, so search engines find every page (12/10/2026).
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((p) => `  <url><loc>${ORIGIN}${cleanPath(p.file)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log(`Built ${pages.length} pages into ${OUT}/`);
