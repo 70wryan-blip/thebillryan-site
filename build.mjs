@@ -523,10 +523,13 @@ pages.push({
   file: "the-work.html",
   title: "Continuing the Work | The Architecture of Why | Bill Ryan",
   description: "Surveys, worksheets and the Working Set of Drawings for readers of The Architecture of Why. Opening with the book.",
-  body: `<section class="wrap page-head">
+  body: `<section class="wrap book-hero">
+  ${bookCover(D.bookGroups.flatMap((g) => g.books).find((b) => b.title === "The Architecture of Why"), "large")}
+  <div>
   ${scaleBar("The Architecture of Why &middot; Coming soon")}
   <h1>Continuing the Work</h1>
   <p class="lede">A place for readers of <em>The Architecture of Why</em> to do the work the book introduces: the surveys, the worksheets, and the Working Set of Drawings for the architecture of your own life.</p>
+  </div>
 </section>
 <section class="wrap section">
   <div class="rooms">
