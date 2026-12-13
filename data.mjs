@@ -57,6 +57,7 @@ export const pieces = [
 ];
 
 export const digests = [
+  { date: "2026-12-13", title: "The Bill Ryan Digest (12-13-2026)", dek: "We Improve the Rooms Without Examining the Floor Plan, The Metrics Are the Metrics and Gratitude and the Desire to Improve close Defining Better, with the series archive, AOW's January 5 date and thirteen doors open. Before you plan next year's improvements, take stock of what you have already built.", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-13-2026` },
   { date: "2026-12-06", title: "The Bill Ryan Digest (12-06-2026)", dek: "Better Has No Meaning Without a Reference Point and Newness Was Not the Objective: the first two pieces of Defining Better, and six Advent doors open. Before the next new thing, what is it for?", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-06-2026` },
   { date: "2026-11-29", title: "The Bill Ryan Digest (11-29-2026)", dek: "A Home for the Work and The Long Table: two places built to hold what matters, and the first Advent door on Tuesday. Pass the first dish to the person you understand least.", url: `${SUBSTACK}/p/the-bill-ryan-digest-11-29-2026` },
   { date: "2026-11-22", title: "The Bill Ryan Digest (11-22-2026)", dek: "The Strength to Extend Grace and When No One Is Around: grace given to others, and grace given to ourselves, with both meanings of the word at the Thanksgiving table.", url: `${SUBSTACK}/p/the-bill-ryan-digest-11-22-2026` },
