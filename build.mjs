@@ -125,7 +125,7 @@ const bookCover = (b, size = "") => {
   if (b.forthcoming && !b.cover) {
     return `<div class="cover ghost ${size}" aria-hidden="true"><span class="cover-title">${esc(b.title)}</span><span class="cover-author">Forthcoming</span></div>`;
   }
-  if (b.cover) return `<img class="cover-img ${size}" src="${b.cover}" alt="Cover of ${esc(b.title)}" width="480" height="720" loading="lazy">`;
+  if (b.cover) return `<img class="cover-img ${size}" src="${b.cover}" alt="Cover of ${esc(b.title)}${b.ratio ? " (illustrated edition)" : ""}" width="480" height="${b.ratio ? 600 : 720}"${b.ratio ? ` style="aspect-ratio:${b.ratio}"` : ""} loading="lazy">`;
   return `<div class="cover ${size}" style="--book:${b.color}" aria-hidden="true"><span class="cover-title">${esc(b.title)}${size === "large" && b.sub ? `<span class="cover-sub">${esc(b.sub)}</span>` : ""}</span><span class="cover-author">Bill Ryan</span></div>`;
 };
 
