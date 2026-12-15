@@ -72,9 +72,14 @@ export const bookGroups = [
     name: "Fiction",
     books: [
       { slug: "the-quiet-suit", cover: "covers/the-quiet-suit.jpg", title: "The Quiet Suit", sub: "A Santa Story", year: 2026, color: "#7E1F2B", line: "A widower finds an old Santa suit in a thrift store and quietly changes how a town cares for its own.", url: amazon("B0HQFKVR3Z"), page: "the-quiet-suit.html", isNew: true },
-      { cover: "covers/the-quiet-suit-illustrated.jpg", ratio: "4 / 5", title: "The Quiet Suit", sub: "Illustrated hardcover, for children", year: 2026, color: "#2B3A8C", line: "It began with a pair of gloves. A Christmas story about the joy of giving, and kindness passed from hand to hand.", url: amazon("B0HTD2K4HJ"), linkLabel: "Hardcover on Amazon", isNew: true },
       { cover: "covers/quiet-power.jpg", title: "Quiet Power", sub: "A novel", year: 2026, color: "#1F232D", line: "A candidate who refuses to perform certainty.", url: amazon("B0H7YTZV3H"), page: "book-club.html#quiet-power" },
       { cover: "covers/joeys-angel.jpg", title: "Joey's Angel", sub: "A novel", year: 2026, color: "#8A5A6B", line: "A novel about legacy, fatherhood, and the quiet forces that shape a life.", url: amazon("B0GKXJSFK7"), page: "book-club.html#joeys-angel" },
+    ],
+  },
+  {
+    name: "Children's books",
+    books: [
+      { cover: "covers/the-quiet-suit-illustrated.jpg", ratio: "4 / 5", title: "The Quiet Suit", sub: "Illustrated hardcover", year: 2026, color: "#2B3A8C", line: "It began with a pair of gloves. A Christmas story about the joy of giving, and kindness passed from hand to hand.", url: amazon("B0HTD2K4HJ"), linkLabel: "Hardcover on Amazon", isNew: true },
     ],
   },
   {
