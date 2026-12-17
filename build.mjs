@@ -32,7 +32,7 @@ const NAV = [
 // Search and sharing (12/10/2026, Bill: "TBR site: SEO? Metrics?").
 const ORIGIN = "https://www.thebillryan.com";
 const cleanPath = (file) => file === "index.html" ? "/" : "/" + file.replace(/\.html$/, "");
-const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg", "book-club.html": "og/og-quiet-power.jpg" };
+const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg", "book-club.html": "og/og-quiet-power.jpg", "the-quiet-suit-illustrated.html": "og/og-the-quiet-suit-illustrated-signed.jpg" };
 const PERSON = {
   "@type": "Person", "@id": `${ORIGIN}/#bill`, name: "Bill Ryan", url: `${ORIGIN}/`,
   image: `${ORIGIN}/photos/bill-portrait.jpg`, jobTitle: "Author, speaker and builder",
