@@ -133,6 +133,7 @@ const bookCard = (b) => {
   const link = b.forthcoming ? `<span class="muted">Forthcoming</span>`
     : `<a class="text-link" href="${b.url}">${b.linkLabel || "Paperback on Amazon"}</a>`;
   const more = b.page ? ` <a class="text-link" href="${b.page}">The book page and club questions</a>` : "";
+  const signed = b.signed ? ` <a class="text-link" href="${b.signed}">Signed by Bill, $24.95 shipped</a>` : "";
   const work = b.work ? ` <a class="text-link" href="${b.work}">Reader resources (coming soon)</a>` : "";
   return `<article class="book">
   ${b.page ? `<a href="${b.page}" class="cover-link">${bookCover(b)}</a>` : bookCover(b)}
@@ -140,7 +141,7 @@ const bookCard = (b) => {
     <h3>${b.page ? `<a href="${b.page}">${esc(b.title)}</a>` : esc(b.title)}${b.isNew ? ' <span class="tag">New</span>' : ""}</h3>
     <p class="book-sub">${esc(b.sub)}${b.year ? ` &middot; ${b.year}` : ""}</p>
     <p>${esc(b.line)}</p>
-    <p class="book-links">${link}${more}${work}</p>
+    <p class="book-links">${link}${signed}${more}${work}</p>
   </div>
 </article>`;
 };
@@ -170,6 +171,7 @@ const form = ({ id, kind, heading, intro, fields, button }) => `<section class="
 </section>`;
 
 const tqs = D.bookGroups[0].books[0];
+const tqsi = D.bookGroups.flatMap((g) => g.books).find((b) => b.sub === "Illustrated hardcover");
 const pages = [];
 
 // ---------- Home
@@ -264,6 +266,33 @@ pages.push({
     </dl>
   </div>
 </section>
+<section class="wrap section" id="signed">
+  ${scaleBar("The illustrated hardcover")}
+  <div class="book-hero">
+    ${bookCover(tqsi, "large")}
+    <div>
+      <h2>A signed copy, from Bill</h2>
+      <p class="lede">${esc(tqsi.line)}</p>
+      <p>The Quiet Suit is also an 8x10 illustrated hardcover for the youngest readers in the family. Order it here and Bill signs it before it ships, to the child you name or with his signature alone.</p>
+      <p><strong>$24.95, shipping included</strong>, to any address in the United States. After you send the order, Bill emails you a payment link and a ship date. Christmas delivery cannot be promised this late in December.</p>
+      <p class="muted">Prefer not to wait for a signature? <a class="text-link" href="${tqsi.url}">The hardcover is on Amazon</a>.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap">${form({
+    id: "order", kind: "Signed order (The Quiet Suit, illustrated hardcover)",
+    heading: "Order a signed copy",
+    intro: "$24.95 each, shipped in the US. No payment is taken here: Bill emails you a payment link.",
+    fields: [
+      { name: "name", label: "Your name", required: true },
+      { name: "email", label: "Email", type: "email", required: true },
+      { name: "copies", label: "How many copies", type: "select", options: ["1", "2", "3", "4", "5"] },
+      { name: "signed_to", label: "Sign it to (a name, or leave blank for Bill's signature alone)" },
+      { name: "address", label: "Shipping address", type: "textarea", required: true, wide: true },
+      { name: "message", label: "Anything Bill should know", type: "textarea", wide: true },
+    ],
+    button: "Send my order",
+  })}</div>
 <section class="wrap section club" id="club">
   ${scaleBar("For your book club")}
   <h2>Questions for your club</h2>
@@ -443,6 +472,8 @@ pages.push({
   description: "Pamphlets and books by Bill Ryan.",
   body: `<section class="wrap page-head">
   ${scaleBar("Shop")}
+  <h1>Signed by Bill</h1>
+  <div class="books">${bookCard(tqsi)}</div>
   <h1>Pamphlets</h1>
   <p class="lede">Short, printed, numbered. Each pamphlet makes one case from a series, in a form you can hold, keep and hand to someone else.</p>
 </section>

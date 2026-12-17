@@ -80,7 +80,7 @@ export const bookGroups = [
   {
     name: "Children's books",
     books: [
-      { cover: "covers/the-quiet-suit-illustrated.jpg", ratio: "4 / 5", title: "The Quiet Suit", sub: "Illustrated hardcover", year: 2026, color: "#2B3A8C", line: "It began with a pair of gloves. A Christmas story about the joy of giving, and kindness passed from hand to hand.", url: amazon("B0HTD2K4HJ"), linkLabel: "Hardcover on Amazon", isNew: true },
+      { cover: "covers/the-quiet-suit-illustrated.jpg", ratio: "4 / 5", title: "The Quiet Suit", sub: "Illustrated hardcover", year: 2026, color: "#2B3A8C", line: "It began with a pair of gloves. A Christmas story about the joy of giving, and kindness passed from hand to hand.", url: amazon("B0HTD2K4HJ"), linkLabel: "Hardcover on Amazon", signed: "the-quiet-suit.html#signed", isNew: true },
     ],
   },
   {
