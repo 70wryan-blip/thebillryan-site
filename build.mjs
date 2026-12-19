@@ -296,6 +296,7 @@ pages.push({
 });
 
 // ---------- The Quiet Suit, illustrated (signed copies)
+const TQSI_BUY = "https://buy.stripe.com/14A28t8SQaud7DQ7Seew800";
 pages.push({
   file: "the-quiet-suit-illustrated.html",
   title: "The Quiet Suit, Illustrated Hardcover, Signed | Bill Ryan",
@@ -309,25 +310,16 @@ pages.push({
       <p class="lede">${esc(tqsi.line)}</p>
       <p>An 8x10 illustrated hardcover for the youngest readers in the family. One snowy evening, a man in a worn red suit leaves a pair of gloves on a stone wall. A little girl finds them, and soon the neighbors begin leaving gifts of their own.</p>
       <p>Order it here and Bill signs it before it ships, to the child you name or with his signature alone.</p>
-      <p><strong>$24.95, shipping included</strong>, to any address in the United States. After you send the order, Bill emails you a payment link and a ship date. Christmas delivery cannot be promised this late in December.</p>
+      <p><strong>$24.95, shipping included</strong>, to any address in the United States. Pay securely by card at checkout, and tell Bill whose name to sign it to. He signs it and ships it within a week. Christmas delivery cannot be promised this late in December.</p>
+      <p class="hero-actions"><a class="btn" href="${TQSI_BUY}">Buy a signed copy, $24.95</a></p>
       <p class="muted">Prefer not to wait for a signature? <a class="text-link" href="${tqsi.url}">The hardcover is on Amazon</a>.</p>
     </div>
   </div>
 </section>
-<div class="wrap">${form({
-    id: "order", kind: "Signed order (The Quiet Suit, illustrated hardcover)",
-    heading: "Order a signed copy",
-    intro: "$24.95 each, shipped in the US. No payment is taken here: Bill emails you a payment link.",
-    fields: [
-      { name: "name", label: "Your name", required: true },
-      { name: "email", label: "Email", type: "email", required: true },
-      { name: "copies", label: "How many copies", type: "select", options: ["1", "2", "3", "4", "5"] },
-      { name: "signed_to", label: "Sign it to (a name, or leave blank for Bill's signature alone)" },
-      { name: "address", label: "Shipping address", type: "textarea", required: true, wide: true },
-      { name: "message", label: "Anything Bill should know", type: "textarea", wide: true },
-    ],
-    button: "Send my order",
-  })}</div>`,
+<section class="wrap section">
+  <h2>More than one copy?</h2>
+  <p>Each checkout is for one signed copy. For several, check out once for each, or <a class="text-link" href="mailto:bill@thebillryan.com?subject=Signed%20copies%20of%20The%20Quiet%20Suit">email Bill</a> and he will set up one order.</p>
+</section>`,
 });
 
 // ---------- Book Club
