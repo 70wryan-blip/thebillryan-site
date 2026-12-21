@@ -246,3 +246,5 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outl
   .questions { gap: 6pt; }
   .warn { background: none; padding: 0; }
 }
+[hidden] { display: none !important; }
+#work-files { scroll-margin-top: 90px; outline: none; }

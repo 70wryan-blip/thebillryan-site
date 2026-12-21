@@ -19,6 +19,16 @@
     });
   });
 
+  // The Architecture of Why drawings: a sign-up opens them, and this browser remembers.
+  function openWork(focus) {
+    var files = document.getElementById("work-files");
+    if (!files) return;
+    files.hidden = false;
+    ["work-signup", "work-preview", "work-intro"].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
+    if (focus) { files.focus({ preventScroll: true }); files.scrollIntoView(); }
+  }
+  try { if (localStorage.getItem("aow-work") === "open") openWork(false); } catch (e) { /* storage blocked */ }
+
   // Forms post to /api/contact on the live site. Anywhere else (a preview), they explain instead.
   var live = /(^|\.)thebillryan\.com$|\.vercel\.app$/.test(location.hostname);
   document.querySelectorAll(".contact-form").forEach(function (form) {
@@ -36,6 +46,7 @@
       var data = { kind: form.getAttribute("data-kind") };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       if (!live) {
+        if (form.getAttribute("data-unlock")) { openWork(true); return; }
         status.textContent = "This is a preview, so nothing was sent. On thebillryan.com this form goes straight to Bill.";
         return;
       }
@@ -43,7 +54,15 @@
       submit.disabled = true;
       fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
-        .then(function () { form.reset(); status.textContent = form.getAttribute("data-kind") === "AOW resources waitlist" ? "You are on the list. I will let you know when the drawings and worksheets open." : "Thank you. Bill will reply by email."; status.classList.add("ok"); })
+        .then(function () {
+          form.reset();
+          if (form.getAttribute("data-unlock")) {
+            try { localStorage.setItem("aow-work", "open"); } catch (e) { /* storage blocked */ }
+            openWork(true);
+            return;
+          }
+          status.textContent = "Thank you. Bill will reply by email."; status.classList.add("ok");
+        })
         .catch(function () { status.textContent = "That did not send. Please try again in a minute."; status.classList.add("err"); })
         .then(function () { submit.disabled = false; });
     });

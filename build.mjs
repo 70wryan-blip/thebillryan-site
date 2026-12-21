@@ -152,10 +152,10 @@ const pieceRow = (p) => `<li class="piece">
   ${p.lens ? `<span class="lens-chip">${esc(p.lens)}</span>` : ""}
 </li>`;
 
-const form = ({ id, kind, heading, intro, fields, button }) => `<section class="panel" id="${id}">
+const form = ({ id, kind, heading, intro, fields, button, unlock }) => `<section class="panel" id="${id}">
   <h2>${heading}</h2>
   ${intro ? `<p>${intro}</p>` : ""}
-  <form class="contact-form" data-kind="${kind}" novalidate>
+  <form class="contact-form" data-kind="${kind}"${unlock ? ` data-unlock="${unlock}"` : ""} novalidate>
     ${fields.map((f) => {
       const fid = `${id}-${f.name}`;
       const req = f.required ? " required" : "";
@@ -565,40 +565,56 @@ pages.push({
 </section>`,
 });
 
-// ---------- The Architecture of Why: reader resources (coming soon). Printed in the book as thebillryan.com/the-work.
+// ---------- The Architecture of Why: reader resources. Printed in the book as thebillryan.com/the-work.
+// The book promises access by registration: the sign-up saves to aow_waitlist, then site.js opens the files (data-unlock).
+const DRAWINGS = [
+  ["01", "The Preliminary Assessment", "What has the experience of building taught me?", "01-preliminary-assessment.pdf", 2],
+  ["02", "The Site Plan", "What ground, capacity and authority do I possess?", "02-site-plan.pdf", 2],
+  ["03", "Design Intent", "What life do I intend to build, and what will it serve?", "03-design-intent.pdf", 2],
+  ["04", "The Foundation", "What values and commitments will govern my decisions?", "04-foundation.pdf", 5],
+  ["05", "The Renovation Plan", "What will I cultivate, reshape or release?", "05-renovation-plan.pdf", 3],
+  ["", "The Four-Wall Diagnostic", "What is missing? Examine any undertaking from four sides.", "four-wall-diagnostic.pdf", 1],
+  ["", "Assembling Your Blueprint", "How the five drawings become one design.", "assembling-your-blueprint.pdf", 1],
+  ["", "My Blueprint", "What will I build, and what will hold it?", "my-blueprint.pdf", 2],
+];
+const pagesOf = (n) => `${n} page${n === 1 ? "" : "s"}`;
 pages.push({
   file: "the-work.html",
   title: "Continuing the Work | The Architecture of Why | Bill Ryan",
-  description: "Surveys, worksheets and the Working Set of Drawings for readers of The Architecture of Why. Opening with the book.",
+  description: "The Working Set of Drawings from The Architecture of Why, ready to print: five drawings and the Blueprint. Free with your email address.",
   body: `<section class="wrap book-hero">
   ${bookCover(D.bookGroups.flatMap((g) => g.books).find((b) => b.title === "The Architecture of Why"), "large")}
   <div>
-  ${scaleBar("The Architecture of Why &middot; Coming soon")}
+  ${scaleBar("The Architecture of Why &middot; For readers")}
   <h1>Continuing the Work</h1>
-  <p class="lede">A place for readers of <em>The Architecture of Why</em> to do the work the book introduces: the surveys, the worksheets, and the Working Set of Drawings for the architecture of your own life.</p>
+  <p class="lede">You own the ground. You hold the pen. Here are the drawings from <em>The Architecture of Why</em>, ready to print and fill in.</p>
+  <p id="work-intro">They are free. Leave your name and email, and they open on this page.</p>
   </div>
 </section>
-<section class="wrap section">
-  <div class="rooms">
-    <div><h3>01 &middot; The Preliminary Assessment</h3><p>Examine what you have built, and carry forward what it taught you.</p></div>
-    <div><h3>02 &middot; The Site Plan</h3><p>Your ground: resources, obligations, existing architecture, and the limits of your authority.</p></div>
-    <div><h3>03 &middot; Design Intent</h3><p>What better means within the larger design of your life.</p></div>
-    <div><h3>04 &middot; The Foundation</h3><p>The values and commitments that will govern the design.</p></div>
-    <div><h3>05 &middot; The Renovation Plan</h3><p>What to cultivate, what to reshape, and what to release.</p></div>
-    <div><h3>The Blueprint</h3><p>The five drawings coordinated into one design, dated, and kept where you can return to it.</p></div>
-  </div>
-  <p class="muted">The resources open with the book. Access is free and needs only your email address.</p>
-</section>
-<div class="wrap">${form({
-    id: "the-work", kind: "AOW resources waitlist",
-    heading: "Tell me when it opens",
-    intro: "Leave your email and I will let you know when the drawings and worksheets are ready.",
+<div class="wrap" id="work-signup">${form({
+    id: "the-work", kind: "AOW resources waitlist", unlock: "work-files",
+    heading: "Open the drawings",
+    intro: "",
     fields: [
       { name: "name", label: "Your name", required: true },
       { name: "email", label: "Email", type: "email", required: true },
     ],
-    button: "Notify me",
-  })}</div>`,
+    button: "Open the drawings",
+  })}</div>
+<section class="wrap section" id="work-files" tabindex="-1" hidden>
+  <h2>Your drawings</h2>
+  <p>Print them on letter-size paper and write by hand. Begin with Drawing 01 and work in order. Date each one, so you can return to it.</p>
+  <p class="hero-actions"><a class="btn" href="the-work-files/working-set-of-drawings.pdf" target="_blank" rel="noopener">The full set, ${pagesOf(DRAWINGS.reduce((t, d) => t + d[4], 0))}</a></p>
+  <div class="rooms">
+${DRAWINGS.map(([no, t, q, f, n]) => `    <div><h3>${no ? `${no} &middot; ` : ""}${t}</h3><p>${q}</p><p><a class="text-link" href="the-work-files/${f}" target="_blank" rel="noopener" aria-label="Open ${t}, PDF">Open the PDF, ${pagesOf(n)}</a></p></div>`).join("\n")}
+  </div>
+</section>
+<section class="wrap section" id="work-preview">
+  <h2>What is in the set</h2>
+  <div class="rooms">
+${DRAWINGS.map(([no, t, q]) => `    <div><h3>${no ? `${no} &middot; ` : ""}${t}</h3><p>${q}</p></div>`).join("\n")}
+  </div>
+</section>`,
 });
 
 // Links that leave the site open in a new tab (Bill, 11/15).
