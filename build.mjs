@@ -199,7 +199,7 @@ pages.push({
 </section>
 <section class="wrap section">
   <div class="section-head"><h2>A place to answer</h2><span class="tag">New</span></div>
-  <p>The Bill Ryan app gives you one meditation from <em>Building the Rich Life</em> each morning, one question, and a private place to write your answer. It is included with a paid Substack subscription.</p>
+  <p>The Bill Ryan app gives you one meditation from <em>Building the Rich Life</em> each morning, one question, and a private place to write your answer. It is $8 a month or $80 a year, and included with a paid Substack subscription.</p>
   <p class="hero-actions"><a class="btn" href="app.html">See the app</a></p>
 </section>
 <section class="wrap section">
@@ -498,19 +498,23 @@ pages.push({
 </section>`,
 });
 
-// ---------- The App (open to paid Substack subscribers from December 21, 2026; no separate price or checkout, ruled 12/18)
+// ---------- The App (opened December 21, 2026). Sold here through Stripe at the Substack price (ruled 12/21): a direct buyer gets the app;
+// paid Substack subscribers have it included. A payment lets the buyer in on its own (thebillryan-app api/stripe-webhook.js).
 const APP_URL = "https://app.thebillryan.com";
-const APP_SUBSCRIBE = `${D.SUBSTACK}/subscribe?utm_source=thebillryan.com&utm_medium=site&utm_campaign=app`;
+const APP_MONTHLY = "https://buy.stripe.com/6oU28t7OM0TDf6i5K6ew801";
+const APP_ANNUAL = "https://buy.stripe.com/aFafZj3ywdGp0bogoKew802";
+const APP_MANAGE = "https://billing.stripe.com/p/login/14A28t8SQaud7DQ7Seew800";
 pages.push({
   file: "app.html",
   title: "The Bill Ryan App | A Guided Journal | Bill Ryan",
-  description: "One meditation each morning, one question, and a private place to answer it. The Bill Ryan app is included with a paid Substack subscription.",
+  description: "One meditation each morning, one question, and a private place to answer it. $8 a month or $80 a year, and included with a paid Substack subscription.",
   body: `<section class="wrap page-head">
   ${scaleBar("The Bill Ryan app &middot; Now open")}
   <h1>One meditation, one question, and a private place to answer.</h1>
   <p class="lede">The Bill Ryan is a guided journaling app built on <em>Building the Rich Life</em>. Read the day's meditation, write your answer, and then, if you like, read Bill's.</p>
-  <p><strong>Included with a paid subscription to Bill's Substack: $8 a month or $80 a year.</strong></p>
-  <p class="hero-actions"><a class="btn" href="${APP_SUBSCRIBE}">Subscribe to get the app</a><a class="btn ghost-btn" href="${APP_URL}">Already invited? Sign in</a></p>
+  <p class="hero-actions"><a class="btn" href="${APP_MONTHLY}">$8 a month</a><a class="btn" href="${APP_ANNUAL}">$80 a year</a></p>
+  <p>Subscribe here and you are in right away. Your subscription renews until you cancel, and you can <a class="text-link" href="${APP_MANAGE}">manage or cancel it</a> at any time.</p>
+  <p>Already a paid subscriber to Bill's Substack? The app is included. <a class="text-link" href="${APP_URL}">Sign in</a></p>
 </section>
 <section class="wrap section">
   <h2>What is inside</h2>
@@ -528,12 +532,11 @@ pages.push({
   <p>No other reader can see your private answers, and neither can Bill. You can download or delete them at any time. If you cancel your subscription, you keep your journal.</p>
   <h2>How to get in</h2>
   <ol>
-    <li><a class="text-link" href="${APP_SUBSCRIBE}">Choose a paid subscription on Substack</a>, monthly or annual.</li>
-    <li>Watch for Bill's invitation at the same email address. Invitations go out every week.</li>
-    <li>On your phone, open <a class="text-link" href="${APP_URL}">app.thebillryan.com</a>, enter that email, and type in the code it sends you. There is no password.</li>
+    <li>Choose <a class="text-link" href="${APP_MONTHLY}">$8 a month</a> or <a class="text-link" href="${APP_ANNUAL}">$80 a year</a>. A welcome email arrives within a few minutes.</li>
+    <li>On your phone, open <a class="text-link" href="${APP_URL}">app.thebillryan.com</a>, enter the email you paid with, and type in the code it sends you. There is no password.</li>
     <li>Add it to your Home Screen: in Safari, tap Share, then Add to Home Screen. On Android, use the menu in Chrome.</li>
   </ol>
-  <p class="muted">Already a paid subscriber? The app is included. Your invitation is on its way. If it has not reached you by the end of the week, <a class="text-link" href="mailto:bill@thebillryan.com?subject=The%20Bill%20Ryan%20app">email Bill</a>.</p>
+  <p class="muted">If you subscribe on Substack instead, watch for Bill's invitation at that email address. Invitations go out every week. Any trouble getting in, <a class="text-link" href="mailto:bill@thebillryan.com?subject=The%20Bill%20Ryan%20app">email Bill</a>.</p>
 </section>`,
 });
 
