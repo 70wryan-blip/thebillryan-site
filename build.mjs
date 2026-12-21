@@ -32,7 +32,7 @@ const NAV = [
 // Search and sharing (12/10/2026, Bill: "TBR site: SEO? Metrics?").
 const ORIGIN = "https://www.thebillryan.com";
 const cleanPath = (file) => file === "index.html" ? "/" : "/" + file.replace(/\.html$/, "");
-const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg", "book-club.html": "og/og-quiet-power.jpg", "the-quiet-suit-illustrated.html": "og/og-the-quiet-suit-illustrated-signed.jpg" };
+const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg", "app.html": "og/og-the-app.jpg", "book-club.html": "og/og-quiet-power.jpg", "the-quiet-suit-illustrated.html": "og/og-the-quiet-suit-illustrated-signed.jpg" };
 const PERSON = {
   "@type": "Person", "@id": `${ORIGIN}/#bill`, name: "Bill Ryan", url: `${ORIGIN}/`,
   image: `${ORIGIN}/photos/bill-portrait.jpg`, jobTitle: "Author, speaker and builder",
@@ -198,6 +198,11 @@ pages.push({
   <a class="door" href="book-club.html"><span class="door-k">Gather</span><span class="door-h">Book Club</span><span class="door-p">Questions for your club, and a visit from Bill.</span></a>
 </section>
 <section class="wrap section">
+  <div class="section-head"><h2>A place to answer</h2><span class="tag">New</span></div>
+  <p>The Bill Ryan app gives you one meditation from <em>Building the Rich Life</em> each morning, one question, and a private place to write your answer. It is included with a paid Substack subscription.</p>
+  <p class="hero-actions"><a class="btn" href="app.html">See the app</a></p>
+</section>
+<section class="wrap section">
   <div class="section-head"><h2>Recent essays</h2><a class="text-link" href="writing.html">All the writing</a></div>
   <ul class="pieces">${D.pieces.slice(0, 4).map(pieceRow).join("")}</ul>
 </section>`,
@@ -335,7 +340,7 @@ pages.push({
 <section class="wrap section">
   <h2>The books</h2>
   <ul class="club-list">${D.clubOrder.map((c) => `<li>${c.page ? `<a href="${c.page}">${esc(c.title)}</a>` : `<span>${esc(c.title)}</span>`}<span class="${c.page ? "tag" : "muted"}">${esc(c.status)}${c.page ? " · spoiler alert" : ""}</span></li>`).join("")}</ul>
-  <p class="muted">In the app, coming in 2027, each book has its own room where readers post answers and Bill replies.</p>
+  <p class="muted">In <a class="text-link" href="app.html">The Bill Ryan app</a>, each novel has its own room where readers post answers and Bill replies.</p>
 </section>
 <section class="wrap section club" id="the-quiet-suit">
   ${scaleBar("Book Club guide")}
@@ -493,38 +498,43 @@ pages.push({
 </section>`,
 });
 
-// ---------- The App
+// ---------- The App (open to paid Substack subscribers from December 21, 2026; no separate price or checkout, ruled 12/18)
+const APP_URL = "https://app.thebillryan.com";
+const APP_SUBSCRIBE = `${D.SUBSTACK}/subscribe?utm_source=thebillryan.com&utm_medium=site&utm_campaign=app`;
 pages.push({
   file: "app.html",
-  title: "The App | Bill Ryan",
-  description: "A daily practice from Building the Rich Life, with the whole body of Bill Ryan's work around it. Coming in 2027.",
+  title: "The Bill Ryan App | A Guided Journal | Bill Ryan",
+  description: "One meditation each morning, one question, and a private place to answer it. The Bill Ryan app is included with a paid Substack subscription.",
   body: `<section class="wrap page-head">
-  ${scaleBar("Coming in 2027")}
-  <h1>A daily practice, with the whole body of work around it.</h1>
-  <p class="lede">Each morning: a meditation from Building the Rich Life, a prompt, your own private answer, and then Bill's. Around it, every book, essay and series, a Book Club room for each book, and a way to talk back.</p>
+  ${scaleBar("The Bill Ryan app &middot; Now open")}
+  <h1>One meditation, one question, and a private place to answer.</h1>
+  <p class="lede">The Bill Ryan is a guided journaling app built on <em>Building the Rich Life</em>. Read the day's meditation, write your answer, and then, if you like, read Bill's.</p>
+  <p><strong>Included with a paid subscription to Bill's Substack: $8 a month or $80 a year.</strong></p>
+  <p class="hero-actions"><a class="btn" href="${APP_SUBSCRIBE}">Subscribe to get the app</a><a class="btn ghost-btn" href="${APP_URL}">Already invited? Sign in</a></p>
 </section>
 <section class="wrap section">
+  <h2>What is inside</h2>
   <div class="rooms">
-    <div><h3>Today</h3><p>The day's meditation and prompt. Write your answer privately, then read Bill's.</p></div>
-    <div><h3>My year</h3><p>Every answer you have written, by month and by season.</p></div>
-    <div><h3>The Shelf</h3><p>The lines and pieces that stayed with you.</p></div>
-    <div><h3>The catalog</h3><p>Everything Bill has written, with a Personal and a Business view, and his voice-overs.</p></div>
-    <div><h3>Book Club</h3><p>A room for each book. Post your answers; Bill replies.</p></div>
-    <div><h3>Cohorts</h3><p>For companies: the talk, then thirty days of practice together.</p></div>
+    <div><h3>Today</h3><p>The day's meditation and its question. Write your answer first, then uncover Bill's.</p></div>
+    <div><h3>My Year</h3><p>A calendar of every day you have written. Reread any of it, or download it all.</p></div>
+    <div><h3>Share a thought</h3><p>Talk with other readers about the day's question, separate from your private answer.</p></div>
+    <div><h3>Book Club</h3><p>A room for each novel, with questions to answer and other readers to answer with.</p></div>
+    <div><h3>The Shelf</h3><p>Bill's books, pamphlets and completed series, in one place.</p></div>
+    <div><h3>The Chronicle</h3><p>The recent essays and the Sunday letters.</p></div>
   </div>
-  <p class="muted">Paid Substack subscribers will get the app included for as long as their subscription runs.</p>
 </section>
-<div class="wrap">${form({
-    id: "beta", kind: "App beta request",
-    heading: "Ask to join the beta",
-    intro: "A small group will use the app free before it launches, and tell us what to fix.",
-    fields: [
-      { name: "name", label: "Your name", required: true },
-      { name: "email", label: "Email", type: "email", required: true },
-      { name: "message", label: "How do you read Bill's work today?", type: "textarea", wide: true },
-    ],
-    button: "Ask to join",
-  })}</div>`,
+<section class="wrap section prose">
+  <h2>Your answers are yours</h2>
+  <p>No other reader can see your private answers, and neither can Bill. You can download or delete them at any time. If you cancel your subscription, you keep your journal.</p>
+  <h2>How to get in</h2>
+  <ol>
+    <li><a class="text-link" href="${APP_SUBSCRIBE}">Choose a paid subscription on Substack</a>, monthly or annual.</li>
+    <li>Watch for Bill's invitation at the same email address. Invitations go out every week.</li>
+    <li>On your phone, open <a class="text-link" href="${APP_URL}">app.thebillryan.com</a>, enter that email, and type in the code it sends you. There is no password.</li>
+    <li>Add it to your Home Screen: in Safari, tap Share, then Add to Home Screen. On Android, use the menu in Chrome.</li>
+  </ol>
+  <p class="muted">Already a paid subscriber? The app is included. Your invitation is on its way. If it has not reached you by the end of the week, <a class="text-link" href="mailto:bill@thebillryan.com?subject=The%20Bill%20Ryan%20app">email Bill</a>.</p>
+</section>`,
 });
 
 // ---------- About
