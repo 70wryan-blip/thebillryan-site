@@ -134,7 +134,7 @@ const bookCard = (b) => {
     : `<a class="text-link" href="${b.url}">${b.linkLabel || "Paperback on Amazon"}</a>`;
   const more = b.page ? ` <a class="text-link" href="${b.page}">The book page and club questions</a>` : "";
   const signed = b.signed ? ` <a class="text-link" href="${b.signed}">Signed by Bill, $24.95 shipped</a>` : "";
-  const work = b.work ? ` <a class="text-link" href="${b.work}">Reader resources (coming soon)</a>` : "";
+  const work = b.work ? ` <a class="text-link" href="${b.work}">Free drawings to print</a>` : "";
   return `<article class="book">
   ${b.page ? `<a href="${b.page}" class="cover-link">${bookCover(b)}</a>` : bookCover(b)}
   <div class="book-body">
