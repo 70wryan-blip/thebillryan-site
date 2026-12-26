@@ -90,6 +90,11 @@ main { display: grid; gap: 72px; padding: 56px 0 88px; }
 .cover-img.large { width: 220px; }
 @media (max-width: 400px) { .book .cover-img { width: 96px; } }
 
+/* Second Edition teaser on the home page (12/26) */
+.teaser-row { display: grid; grid-template-columns: 132px 1fr; gap: 24px; align-items: start; }
+.teaser-row > div { display: grid; gap: 14px; }
+@media (max-width: 400px) { .teaser-row { grid-template-columns: 96px 1fr; gap: 16px; } .teaser-row .cover-img { width: 96px; } }
+
 /* Doors */
 .doors { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
 .door { display: grid; gap: 6px; align-content: start; padding: 22px 20px 24px; text-decoration: none; border-left: 1px solid var(--rule); }

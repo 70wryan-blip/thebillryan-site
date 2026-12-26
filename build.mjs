@@ -203,6 +203,17 @@ pages.push({
   <p class="hero-actions"><a class="btn" href="app.html">See the app</a></p>
 </section>
 <section class="wrap section">
+  <div class="section-head"><h2>Building the Rich Life, the Second Edition</h2><span class="tag quiet">March 2027</span></div>
+  <div class="teaser-row">
+    ${bookCover(D.bookGroups.flatMap((g) => g.books).find((b) => b.cover === "covers/btrl-spring-edition.jpg"))}
+    <div>
+      <p>A new book, written a day at a time. Each day gives you a meditation, the same idea at three scales (the person, the home and the nation), one question to sit with, and one thing to do.</p>
+      <p>It arrives a season at a time, and Spring is first. News of it will come in the Sunday letter.</p>
+      <p class="hero-actions"><a class="btn" href="letter.html">Get the Sunday letter</a></p>
+    </div>
+  </div>
+</section>
+<section class="wrap section">
   <div class="section-head"><h2>Recent essays</h2><a class="text-link" href="writing.html">All the writing</a></div>
   <ul class="pieces">${D.pieces.slice(0, 4).map(pieceRow).join("")}</ul>
 </section>`,
