@@ -186,9 +186,9 @@ pages.push({
     <p class="lede">I grew up in a homebuilding family in Chicago and have spent a career building homes. Now I write every day about the ideas that connect the built world to the lived one, at every scale: the person, the home, the street and the country.</p>
     <p class="hero-actions"><a class="btn" href="letter.html">Get the Sunday letter</a><a class="btn ghost-btn" href="speaking.html">Book Bill to speak</a></p>
   </div>
-  <a class="hero-book" href="the-quiet-suit.html">
-    ${bookCover(tqs, "large")}
-    <span class="hero-book-note"><span class="tag">New</span> The Quiet Suit, a Christmas novel. Book club questions are ready.</span>
+  <a class="hero-book" href="the-work.html">
+    ${bookCover(D.bookGroups.flatMap((g) => g.books).find((b) => b.title === "The Architecture of Why"), "large")}
+    <span class="hero-book-note"><span class="tag">Coming January 5</span> The Architecture of Why: Designing Purpose That Holds Under Pressure.</span>
   </a>
 </section>
 <section class="wrap doors" aria-label="Where to go">
