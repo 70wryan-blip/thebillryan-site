@@ -612,15 +612,44 @@ pages.push({
   })}</div>`,
 });
 
+// ---------- Claim a pamphlet (Bill, 12/27/2026): a gift to paid Substack subscribers. Unlisted: not in the menus, the sitemap or search results.
+pages.push({
+  file: "claim.html",
+  unlisted: true,
+  title: "Claim Your Pamphlet | Bill Ryan",
+  description: "Paid subscribers: tell Bill where to mail your copy of Stillness & Strength.",
+  body: `<section class="wrap page-head">
+  ${scaleBar("Pamphlet No. 01")}
+  <h1>Claim your copy of Stillness &amp; Strength</h1>
+  <p class="lede">This pamphlet is a gift to paid subscribers of <em>Building the Rich Life</em>. Tell me where to send it, and I will put one in the mail.</p>
+</section>
+<div class="wrap">${form({
+    id: "claim", kind: "Pamphlet claim: Stillness and Strength",
+    heading: "Where should it go?",
+    intro: "One copy per subscriber, to addresses in the United States. Your address is used to mail the pamphlet and for nothing else.",
+    fields: [
+      { name: "name", label: "Your name", required: true },
+      { name: "email", label: "The email you subscribe with", type: "email", required: true },
+      { name: "street", label: "Street address", required: true },
+      { name: "unit", label: "Apartment or unit" },
+      { name: "city", label: "City", required: true },
+      { name: "state", label: "State", required: true },
+      { name: "zip", label: "ZIP code", required: true },
+    ],
+    button: "Send my copy",
+  })}</div>`,
+});
+
 // Links that leave the site open in a new tab (Bill, 11/15).
 const newTab = (html) => html.replace(/<a ((?:(?!target=)[^>])*?)href="(https?:\/\/(?!(?:www\.)?thebillryan\.com)[^"]+)"/g, '<a $1href="$2" target="_blank" rel="noopener"');
-for (const p of pages) writeFileSync(`${OUT}/${p.file}`, newTab(page(p)));
+const noIndex = (p, html) => (p.unlisted ? html.replace("</head>", '<meta name="robots" content="noindex">\n</head>') : html);
+for (const p of pages) writeFileSync(`${OUT}/${p.file}`, noIndex(p, newTab(page(p))));
 cpSync("assets", OUT, { recursive: true });
 // Sitemap and robots, so search engines find every page (12/10/2026).
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${ORIGIN}${cleanPath(p.file)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${pages.filter((p) => !p.unlisted).map((p) => `  <url><loc>${ORIGIN}${cleanPath(p.file)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
