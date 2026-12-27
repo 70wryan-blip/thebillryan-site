@@ -151,7 +151,7 @@ export const talks = [
 ];
 
 export const pamphlets = [
-  { no: "01", title: "Stillness & Strength", sub: "Building a Life That Holds Under Pressure", status: "Printing now", color: "#4A5A3A" },
+  { no: "01", title: "Stillness & Strength", sub: "Building a Life That Holds Under Pressure", status: "Available", color: "#4A5A3A" },
   { no: "02", title: "The Program", sub: "From the Republic series", status: "In preparation", color: "#2D4556" },
 ];
 

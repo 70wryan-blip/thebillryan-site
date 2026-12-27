@@ -501,7 +501,7 @@ pages.push({
     <div class="p-cover" style="--book:${p.color}" aria-hidden="true"><span class="p-no">No. ${p.no}</span><span class="cover-title">${esc(p.title)}</span></div>
     <div><h3>No. ${p.no} &middot; ${esc(p.title)}</h3><p class="book-sub">${esc(p.sub)}</p><p><span class="tag quiet">${esc(p.status)}</span></p></div>
   </article>`).join("")}</div>
-  <p>Pamphlets go on sale here when the first one is printed. <a class="text-link" href="letter.html">Get the Sunday letter</a> to hear when.</p>
+  <p>The first pamphlet is printed. <a class="text-link" href="letter.html">Get the Sunday letter</a> for news of the next one.</p>
 </section>
 <section class="wrap section">
   <h2>Books</h2>
