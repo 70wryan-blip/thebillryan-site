@@ -61,6 +61,7 @@ export const pieces = [
 ];
 
 export const digests = [
+  { date: "2026-12-27", title: "The Bill Ryan Digest (12-27-2026)", dek: "A Place to Answer, The Last Door and Thank You; the drawings from The Architecture of Why begin; the Second Edition starts in February. Who had your full attention this week, and did they know it?", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-27-2026` },
   { date: "2026-12-20", title: "The Bill Ryan Digest (12-20-2026)", dek: "Broken, but Not for the Reason They Gave, The Quiet Suit Illustrated signed from the site, The Architecture of Why on January 5, and twenty doors open. What did you build this year that no one saw?", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-20-2026` },
   { date: "2026-12-13", title: "The Bill Ryan Digest (12-13-2026)", dek: "We Improve the Rooms Without Examining the Floor Plan, The Metrics Are the Metrics and Gratitude and the Desire to Improve close Defining Better, with the series archive, AOW's January 5 date and thirteen doors open. Before you plan next year's improvements, take stock of what you have already built.", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-13-2026` },
   { date: "2026-12-06", title: "The Bill Ryan Digest (12-06-2026)", dek: "Better Has No Meaning Without a Reference Point and Newness Was Not the Objective: the first two pieces of Defining Better, and six Advent doors open. Before the next new thing, what is it for?", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-06-2026` },
