@@ -203,7 +203,7 @@ pages.push({
   <p class="hero-actions"><a class="btn" href="app.html">See the app</a></p>
 </section>
 <section class="wrap section">
-  <div class="section-head"><h2>Building the Rich Life, the Second Edition</h2><span class="tag quiet">March 2027</span></div>
+  <div class="section-head"><h2>Building the Rich Life, the Second Edition</h2><span class="tag quiet">February 2027</span></div>
   <div class="teaser-row">
     ${bookCover(D.bookGroups.flatMap((g) => g.books).find((b) => b.cover === "covers/btrl-spring-edition.jpg"))}
     <div>
