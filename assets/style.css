@@ -215,6 +215,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outl
 .p-cover { --book: #444; aspect-ratio: 11 / 17; background: var(--book); color: #F6F1E7; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; border-radius: 2px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45); }
 .p-no { font-family: var(--label); font-size: 0.6rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .p-cover .cover-title { font-size: 0.95rem; }
+.sample { margin: 8px 0; padding: 28px 30px; display: grid; gap: 14px; background: #FBFAF8; border: 1px solid var(--rule); border-radius: 6px; }
 .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; border-top: 1px solid var(--ink); }
 .rooms > div { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .rooms p { color: var(--ink-2); font-size: 1rem; }

@@ -334,8 +334,19 @@ pages.push({
 </section>
 <section class="wrap section">
   <h2>More than one copy?</h2>
-  <p>Each checkout is for one signed copy. For several, check out once for each, or <a class="text-link" href="mailto:bill@thebillryan.com?subject=Signed%20copies%20of%20The%20Quiet%20Suit">email Bill</a> and he will set up one order.</p>
-</section>`,
+  <p>Each checkout is for one signed copy. For several, check out once for each, or tell Bill below how many you would like and he will set up one order.</p>
+</section>
+<div class="wrap">${form({
+    id: "copies", kind: "Signed copies: The Quiet Suit",
+    heading: "Ask for several copies",
+    fields: [
+      { name: "name", label: "Your name", required: true },
+      { name: "email", label: "Email", type: "email", required: true },
+      { name: "copies", label: "How many copies", required: true },
+      { name: "message", label: "Names to sign them to, or anything else", type: "textarea", wide: true },
+    ],
+    button: "Send to Bill",
+  })}</div>`,
 });
 
 // ---------- Book Club
@@ -501,7 +512,21 @@ pages.push({
     <div class="p-cover" style="--book:${p.color}" aria-hidden="true"><span class="p-no">No. ${p.no}</span><span class="cover-title">${esc(p.title)}</span></div>
     <div><h3>No. ${p.no} &middot; ${esc(p.title)}</h3><p class="book-sub">${esc(p.sub)}</p><p><span class="tag quiet">${esc(p.status)}</span></p></div>
   </article>`).join("")}</div>
-  <p>The first pamphlet is printed. <a class="text-link" href="letter.html">Get the Sunday letter</a> for news of the next one.</p>
+</section>
+<section class="wrap section prose" id="stillness-and-strength">
+  <h2>Inside No. 01: Stillness &amp; Strength</h2>
+  <p>We admire the person who stays calm when everything goes wrong, and we assume the calm was summoned in the moment. This pamphlet makes a different case. What holds in the storm was built before the storm, a little every day.</p>
+  <p>It draws on the Stoics and on hard seasons of my own. Inside are five short sections, a seven-day practice that takes five to ten minutes a day, and a guide to the full series it came from.</p>
+  <p>It is printed, small enough to keep on a desk, and free to paid subscribers of <a href="${D.SUBSTACK}/subscribe">The Bill Ryan on Substack</a>.</p>
+  <blockquote class="sample">
+    <p class="eyebrow">A page from the pamphlet</p>
+    <h3>Stillness Is Built</h3>
+    <p>We admire the person who holds steady in the storm. The leader who stays calm when the deal falls apart. The parent who does not raise their voice. The friend who takes the bad news and keeps their footing. We call it strength, and we assume it was summoned in the moment, by force of will.</p>
+    <p>It was not.</p>
+    <p>What holds in the storm was built before the storm. It was built in ordinary mornings, in small choices, in drills no one saw. The calm you admire is the visible part of a practice.</p>
+    <p>This matters because will runs out. A person who meets every hard moment with willpower alone is spending from an account that empties. Sooner or later, the storm outlasts the will.</p>
+  </blockquote>
+  <p>The next pamphlet is in preparation. <a class="text-link" href="letter.html">Get the Sunday letter</a> for news of it.</p>
 </section>
 <section class="wrap section">
   <h2>Books</h2>
@@ -547,8 +572,19 @@ pages.push({
     <li>On your phone, open <a class="text-link" href="${APP_URL}">app.thebillryan.com</a>, enter the email you paid with, and type in the code it sends you. There is no password.</li>
     <li>Add it to your Home Screen: in Safari, tap Share, then Add to Home Screen. On Android, use the menu in Chrome.</li>
   </ol>
-  <p class="muted">If you subscribe on Substack instead, watch for Bill's invitation at that email address. Invitations go out every week. Any trouble getting in, <a class="text-link" href="mailto:bill@thebillryan.com?subject=The%20Bill%20Ryan%20app">email Bill</a>.</p>
-</section>`,
+  <p class="muted">If you subscribe on Substack instead, watch for Bill's invitation at that email address. Invitations go out every week. Any trouble getting in, <a class="text-link" href="#help">write to Bill</a>.</p>
+</section>
+<div class="wrap">${form({
+    id: "help", kind: "App help",
+    heading: "Trouble getting in?",
+    intro: "Tell Bill what happened, and he will reply by email.",
+    fields: [
+      { name: "name", label: "Your name", required: true },
+      { name: "email", label: "The email you subscribe with", type: "email", required: true },
+      { name: "message", label: "What happened", type: "textarea", required: true, wide: true },
+    ],
+    button: "Send to Bill",
+  })}</div>`,
 });
 
 // ---------- About
