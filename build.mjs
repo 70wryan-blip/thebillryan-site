@@ -32,7 +32,7 @@ const NAV = [
 // Search and sharing (12/10/2026, Bill: "TBR site: SEO? Metrics?").
 const ORIGIN = "https://www.thebillryan.com";
 const cleanPath = (file) => file === "index.html" ? "/" : "/" + file.replace(/\.html$/, "");
-const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg", "app.html": "og/og-the-app.jpg", "book-club.html": "og/og-quiet-power.jpg", "the-quiet-suit-illustrated.html": "og/og-the-quiet-suit-illustrated-signed.jpg" };
+const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg", "app.html": "og/og-the-app.jpg", "book-club.html": "og/og-quiet-power.jpg", "liveforward.html": "og/og-liveforward.jpg", "the-quiet-suit-illustrated.html": "og/og-the-quiet-suit-illustrated-signed.jpg" };
 const PERSON = {
   "@type": "Person", "@id": `${ORIGIN}/#bill`, name: "Bill Ryan", url: `${ORIGIN}/`,
   image: `${ORIGIN}/photos/bill-portrait.jpg`, jobTitle: "Author, speaker and builder",
@@ -109,6 +109,7 @@ ${body}
       <a href="${D.SUBSTACK}">Substack</a>
       <a href="${D.LINKEDIN}">LinkedIn</a>
       <a href="letter.html">The Letter</a>
+      <a href="liveforward.html">LiveForward</a>
       <a href="speaking.html#inquiry">Book Bill to speak</a>
     </nav>
   </div>
@@ -646,6 +647,47 @@ pages.push({
     ],
     button: "Notify me",
   })}</div>`,
+});
+
+// ---------- LiveForward (Bill, 12/30/2026: "build it now"). The words are his, from "Introducing LiveForward" (10/15/2025) and his LiveForward lines.
+pages.push({
+  file: "liveforward.html",
+  title: "LiveForward | Bill Ryan",
+  description: "LiveForward is a practice of returning to the moment in front of you. The idea, a few lines to keep, and the ten-essay series Living Forward, by Bill Ryan.",
+  body: `<section class="wrap lf-hero">
+  <img class="lf-logo" src="liveforward-logo.svg" alt="" width="446" height="254">
+  <div>
+    <h1>LiveForward <span class="h-sub">A way of walking through life with clarity and grace.</span></h1>
+    <p class="lede">We spend much of life either chasing what is ahead or replaying what is behind. LiveForward is my reminder to do neither.</p>
+  </div>
+</section>
+<section class="wrap section prose">
+  <h2>What it asks of you</h2>
+  <p>LiveForward is the practice of returning to the moment in front of you. You release what you cannot change. You forgive yourself for the past, and you choose, instead, to shape the present.</p>
+  <p>It does not pretend the past did not happen. It takes responsibility for it, and then it moves.</p>
+</section>
+<section class="wrap lf-three" aria-label="Three principles">
+  ${D.liveForward.principles.map(([h, t]) => `<div><h2>${esc(h)}</h2><p>${esc(t)}</p></div>`).join("")}
+</section>
+<section class="wrap section lf-ask">
+  <h2>A question to sit with</h2>
+  <p class="lf-q">What did that mistake make possible that I could not see then?</p>
+  <p>Think of one you are still carrying. Take a breath, and ask.</p>
+</section>
+<section class="wrap section">
+  <h2>Lines to keep</h2>
+  <ul class="beliefs">${D.liveForward.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+</section>
+<section class="wrap section">
+  <div class="section-head"><h2>Living Forward, the series</h2><a class="text-link" href="${D.liveForward.archive}">The complete series on Substack</a></div>
+  <p>Ten essays and an epilogue. Read them slowly, in any order.</p>
+  <ul class="pieces lf-series">${D.liveForward.essays.map(([t, dek, slug]) => `<li class="piece"><div><a href="${D.SUBSTACK}/p/${slug}" class="piece-title">${esc(t)}</a><p>${esc(dek)}</p></div></li>`).join("")}</ul>
+</section>
+<section class="wrap section">
+  <h2>Where it began</h2>
+  <p>I introduced LiveForward in October 2025, at sixty-five, in an essay and an episode of the podcast.</p>
+  <p class="hero-actions"><a class="btn" href="${D.SUBSTACK}/p/introducing-liveforward">Read the essay</a><a class="btn ghost-btn" href="${D.SUBSTACK}/p/the-bill-ryan-podcast-7">Listen to the episode</a></p>
+</section>`,
 });
 
 // ---------- Claim a pamphlet (Bill, 12/27/2026): a gift to paid Substack subscribers. Unlisted: not in the menus, the sitemap or search results.

@@ -204,3 +204,34 @@ export const qpQuestions = [
   ["What do citizens owe the future?", "Watching the campaign from her kitchen in Dayton, Ms. Kline changes Wednesday\u2019s lesson to one question: \u201cWhat do citizens owe the future?\u201d On election day a man in line says he votes \u201cbecause it\u2019s still ours.\u201d How would you answer her question for yourself?"],
   ["Your ceiling.", "All his life David is praised as mature and careful, until one night the word careful \u201cfelt like a ceiling.\u201d Has a compliment ever become a ceiling for you? What would it take to step past it?"],
 ];
+
+// LiveForward (12/30/2026). Every line is Bill's: "Introducing LiveForward" (10/15/2025), his mantra list, and his own notes on the Living Forward series page.
+export const liveForward = {
+  archive: `${SUBSTACK}/p/living-forward-the-complete-series`,
+  principles: [
+    ["Presence over perfection.", "Life is not a straight line. Live in the moment you have."],
+    ["Direction over regret.", "You cannot rewrite the past. You can only reframe it."],
+    ["Forgiveness over shame.", "Forgiveness, especially self-forgiveness, is a form of freedom."],
+  ],
+  lines: [
+    "The past is information, not identity.",
+    "Regret is a teacher, not a sentence.",
+    "Freedom begins in the letting go.",
+    "Caring, not carrying.",
+    "Live forward. Stand still.",
+    "You are not preparing to live. This is it.",
+  ],
+  essays: [
+    ["You Are Not Late", "Orientation begins when speed stops being the measure.", "living-forward-series-essay-1"],
+    ["Why Functioning Well Can Still Cost You", "The difference between operating smoothly and remaining intact.", "living-forward-series-essay-2"],
+    ["Misalignment Is Noisy", "Stress as signal, not failure.", "living-forward-series-essay-3"],
+    ["The Difference Between Effort and Fit", "Why trying harder often misses the point.", "living-forward-series-essay-4"],
+    ["Quiet Seasons Are Not Empty", "What integration looks like without spectacle.", "living-forward-series-essay-5"],
+    ["Arrival Without Applause", "Inhabiting who you have become.", "living-forward-series-essay-6"],
+    ["Choosing Without Certainty", "Discernment as practiced trust.", "living-forward-series-essay-7"],
+    ["Living Forward Explained", "Control and response; stance over prediction.", "living-forward-series-essay-8"],
+    ["Work That Compounds", "Contribution without performance.", "living-forward-series-essay-9"],
+    ["What You Leave Behind", "Standards, stewardship, and invisible legacy.", "living-forward-series-essay-10"],
+    ["Epilogue: From Performance to Inhabitation", "Why this work closes here, and what comes next.", "living-forward-series-epilogue"],
+  ],
+};
