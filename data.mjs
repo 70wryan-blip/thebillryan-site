@@ -37,6 +37,7 @@ export const lenses = [
 
 // Newest first. From the Chronicle; Digests are listed on the Letter page.
 export const pieces = [
+  { date: "2026-12-31", title: "Before You Resolve", dek: "Before you decide what to add, ask what you are building, and what it is doing to you.", lens: "The Interior", url: `${SUBSTACK}/p/before-you-resolve` },
   { date: "2026-12-30", title: "Best of the Year", dek: "Ten essays from 2026, and the question that runs through all of them.", lens: "", url: `${SUBSTACK}/p/best-of-the-year` },
   { date: "2026-12-25", title: "Thank You", dek: "A short note on Christmas morning.", lens: "The Interior", url: `${SUBSTACK}/p/thank-you` },
   { date: "2026-12-24", title: "The Last Door", dek: "The gift was never behind the twenty-fourth door.", lens: "The Interior", url: `${SUBSTACK}/p/the-last-door` },
