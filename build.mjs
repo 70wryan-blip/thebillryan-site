@@ -32,7 +32,7 @@ const NAV = [
 // Search and sharing (12/10/2026, Bill: "TBR site: SEO? Metrics?").
 const ORIGIN = "https://www.thebillryan.com";
 const cleanPath = (file) => file === "index.html" ? "/" : "/" + file.replace(/\.html$/, "");
-const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg", "app.html": "og/og-the-app.jpg", "book-club.html": "og/og-quiet-power.jpg", "the-quiet-suit-illustrated.html": "og/og-the-quiet-suit-illustrated-signed.jpg" };
+const OG_IMAGE = { "the-quiet-suit.html": "og/og-the-quiet-suit.jpg", "the-work.html": "og/og-the-work.jpg", "app.html": "og/og-the-app.jpg", "book-club.html": "og/og-quiet-power.jpg", "liveforward.html": "og/og-liveforward.jpg", "the-quiet-suit-illustrated.html": "og/og-the-quiet-suit-illustrated-signed.jpg" };
 const PERSON = {
   "@type": "Person", "@id": `${ORIGIN}/#bill`, name: "Bill Ryan", url: `${ORIGIN}/`,
   image: `${ORIGIN}/photos/bill-portrait.jpg`, jobTitle: "Author, speaker and builder",
@@ -109,6 +109,7 @@ ${body}
       <a href="${D.SUBSTACK}">Substack</a>
       <a href="${D.LINKEDIN}">LinkedIn</a>
       <a href="letter.html">The Letter</a>
+      <a href="liveforward.html">LiveForward</a>
       <a href="speaking.html#inquiry">Book Bill to speak</a>
     </nav>
   </div>
@@ -186,9 +187,9 @@ pages.push({
     <p class="lede">I grew up in a homebuilding family in Chicago and have spent a career building homes. Now I write every day about the ideas that connect the built world to the lived one, at every scale: the person, the home, the street and the country.</p>
     <p class="hero-actions"><a class="btn" href="letter.html">Get the Sunday letter</a><a class="btn ghost-btn" href="speaking.html">Book Bill to speak</a></p>
   </div>
-  <a class="hero-book" href="the-quiet-suit.html">
-    ${bookCover(tqs, "large")}
-    <span class="hero-book-note"><span class="tag">New</span> The Quiet Suit, a Christmas novel. Book club questions are ready.</span>
+  <a class="hero-book" href="the-work.html">
+    ${bookCover(D.bookGroups.flatMap((g) => g.books).find((b) => b.title === "The Architecture of Why"), "large")}
+    <span class="hero-book-note"><span class="tag">Coming January 5</span> The Architecture of Why: Designing Purpose That Holds Under Pressure.</span>
   </a>
 </section>
 <section class="wrap doors" aria-label="Where to go">
@@ -201,6 +202,17 @@ pages.push({
   <div class="section-head"><h2>A place to answer</h2><span class="tag">New</span></div>
   <p>The Bill Ryan app gives you one meditation from <em>Building the Rich Life</em> each morning, one question, and a private place to write your answer. It is $8 a month or $80 a year, and included with a paid Substack subscription.</p>
   <p class="hero-actions"><a class="btn" href="app.html">See the app</a></p>
+</section>
+<section class="wrap section">
+  <div class="section-head"><h2>Building the Rich Life, the Second Edition</h2><span class="tag quiet">February 2027</span></div>
+  <div class="teaser-row">
+    ${bookCover(D.bookGroups.flatMap((g) => g.books).find((b) => b.cover === "covers/btrl-spring-edition.jpg"))}
+    <div>
+      <p>A new book, written a day at a time. Each day gives you a meditation, the same idea at three scales (the person, the home and the nation), one question to sit with, and one thing to do.</p>
+      <p>It arrives a season at a time, and Spring is first. News of it will come in the Sunday letter.</p>
+      <p class="hero-actions"><a class="btn" href="letter.html">Get the Sunday letter</a></p>
+    </div>
+  </div>
 </section>
 <section class="wrap section">
   <div class="section-head"><h2>Recent essays</h2><a class="text-link" href="writing.html">All the writing</a></div>
@@ -323,8 +335,19 @@ pages.push({
 </section>
 <section class="wrap section">
   <h2>More than one copy?</h2>
-  <p>Each checkout is for one signed copy. For several, check out once for each, or <a class="text-link" href="mailto:bill@thebillryan.com?subject=Signed%20copies%20of%20The%20Quiet%20Suit">email Bill</a> and he will set up one order.</p>
-</section>`,
+  <p>Each checkout is for one signed copy. For several, check out once for each, or tell Bill below how many you would like and he will set up one order.</p>
+</section>
+<div class="wrap">${form({
+    id: "copies", kind: "Signed copies: The Quiet Suit",
+    heading: "Ask for several copies",
+    fields: [
+      { name: "name", label: "Your name", required: true },
+      { name: "email", label: "Email", type: "email", required: true },
+      { name: "copies", label: "How many copies", required: true },
+      { name: "message", label: "Names to sign them to, or anything else", type: "textarea", wide: true },
+    ],
+    button: "Send to Bill",
+  })}</div>`,
 });
 
 // ---------- Book Club
@@ -490,7 +513,21 @@ pages.push({
     <div class="p-cover" style="--book:${p.color}" aria-hidden="true"><span class="p-no">No. ${p.no}</span><span class="cover-title">${esc(p.title)}</span></div>
     <div><h3>No. ${p.no} &middot; ${esc(p.title)}</h3><p class="book-sub">${esc(p.sub)}</p><p><span class="tag quiet">${esc(p.status)}</span></p></div>
   </article>`).join("")}</div>
-  <p>Pamphlets go on sale here when the first one is printed. <a class="text-link" href="letter.html">Get the Sunday letter</a> to hear when.</p>
+</section>
+<section class="wrap section prose" id="stillness-and-strength">
+  <h2>Inside No. 01: Stillness &amp; Strength</h2>
+  <p>We admire the person who stays calm when everything goes wrong, and we assume the calm was summoned in the moment. This pamphlet makes a different case. What holds in the storm was built before the storm, a little every day.</p>
+  <p>It draws on the Stoics and on hard seasons of my own. Inside are five short sections, a seven-day practice that takes five to ten minutes a day, and a guide to the full series it came from.</p>
+  <p>It is printed, small enough to keep on a desk, and free to paid subscribers of <a href="${D.SUBSTACK}/subscribe">The Bill Ryan on Substack</a>.</p>
+  <blockquote class="sample">
+    <p class="eyebrow">A page from the pamphlet</p>
+    <h3>Stillness Is Built</h3>
+    <p>We admire the person who holds steady in the storm. The leader who stays calm when the deal falls apart. The parent who does not raise their voice. The friend who takes the bad news and keeps their footing. We call it strength, and we assume it was summoned in the moment, by force of will.</p>
+    <p>It was not.</p>
+    <p>What holds in the storm was built before the storm. It was built in ordinary mornings, in small choices, in drills no one saw. The calm you admire is the visible part of a practice.</p>
+    <p>This matters because will runs out. A person who meets every hard moment with willpower alone is spending from an account that empties. Sooner or later, the storm outlasts the will.</p>
+  </blockquote>
+  <p>The next pamphlet is in preparation. <a class="text-link" href="letter.html">Get the Sunday letter</a> for news of it.</p>
 </section>
 <section class="wrap section">
   <h2>Books</h2>
@@ -536,8 +573,19 @@ pages.push({
     <li>On your phone, open <a class="text-link" href="${APP_URL}">app.thebillryan.com</a>, enter the email you paid with, and type in the code it sends you. There is no password.</li>
     <li>Add it to your Home Screen: in Safari, tap Share, then Add to Home Screen. On Android, use the menu in Chrome.</li>
   </ol>
-  <p class="muted">If you subscribe on Substack instead, watch for Bill's invitation at that email address. Invitations go out every week. Any trouble getting in, <a class="text-link" href="mailto:bill@thebillryan.com?subject=The%20Bill%20Ryan%20app">email Bill</a>.</p>
-</section>`,
+  <p class="muted">If you subscribe on Substack instead, watch for Bill's invitation at that email address. Invitations go out every week. Any trouble getting in, <a class="text-link" href="#help">write to Bill</a>.</p>
+</section>
+<div class="wrap">${form({
+    id: "help", kind: "App help",
+    heading: "Trouble getting in?",
+    intro: "Tell Bill what happened, and he will reply by email.",
+    fields: [
+      { name: "name", label: "Your name", required: true },
+      { name: "email", label: "The email you subscribe with", type: "email", required: true },
+      { name: "message", label: "What happened", type: "textarea", required: true, wide: true },
+    ],
+    button: "Send to Bill",
+  })}</div>`,
 });
 
 // ---------- About
@@ -617,15 +665,85 @@ ${DRAWINGS.map(([no, t, q]) => `    <div><h3>${no ? `${no} &middot; ` : ""}${t}<
 </section>`,
 });
 
+// ---------- LiveForward (Bill, 12/30/2026: "build it now"). The words are his, from "Introducing LiveForward" (10/15/2025) and his LiveForward lines.
+pages.push({
+  file: "liveforward.html",
+  title: "LiveForward | Bill Ryan",
+  description: "LiveForward is a practice of returning to the moment in front of you. The idea, a few lines to keep, and the ten-essay series Living Forward, by Bill Ryan.",
+  body: `<section class="wrap lf-hero">
+  <img class="lf-logo" src="liveforward-logo.svg" alt="" width="446" height="254">
+  <div>
+    <h1>LiveForward <span class="h-sub">A way of walking through life with clarity and grace.</span></h1>
+    <p class="lede">We spend much of life either chasing what is ahead or replaying what is behind. LiveForward is my reminder to do neither.</p>
+  </div>
+</section>
+<section class="wrap section prose">
+  <h2>What it asks of you</h2>
+  <p>LiveForward is the practice of returning to the moment in front of you. You release what you cannot change. You forgive yourself for the past, and you choose, instead, to shape the present.</p>
+  <p>It does not pretend the past did not happen. It takes responsibility for it, and then it moves.</p>
+</section>
+<section class="wrap lf-three" aria-label="Three principles">
+  ${D.liveForward.principles.map(([h, t]) => `<div><h2>${esc(h)}</h2><p>${esc(t)}</p></div>`).join("")}
+</section>
+<section class="wrap section lf-ask">
+  <h2>A question to sit with</h2>
+  <p class="lf-q">What did that mistake make possible that I could not see then?</p>
+  <p>Think of one you are still carrying. Take a breath, and ask.</p>
+</section>
+<section class="wrap section">
+  <h2>Lines to keep</h2>
+  <ul class="beliefs">${D.liveForward.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+</section>
+<section class="wrap section">
+  <div class="section-head"><h2>Living Forward, the series</h2><a class="text-link" href="${D.liveForward.archive}">The complete series on Substack</a></div>
+  <p>Ten essays and an epilogue. Read them slowly, in any order.</p>
+  <ul class="pieces lf-series">${D.liveForward.essays.map(([t, dek, slug]) => `<li class="piece"><div><a href="${D.SUBSTACK}/p/${slug}" class="piece-title">${esc(t)}</a><p>${esc(dek)}</p></div></li>`).join("")}</ul>
+</section>
+<section class="wrap section">
+  <h2>Where it began</h2>
+  <p>I introduced LiveForward in October 2025, at sixty-five, in an essay and an episode of the podcast.</p>
+  <p class="hero-actions"><a class="btn" href="${D.SUBSTACK}/p/introducing-liveforward">Read the essay</a><a class="btn ghost-btn" href="${D.SUBSTACK}/p/the-bill-ryan-podcast-7">Listen to the episode</a></p>
+</section>`,
+});
+
+// ---------- Claim a pamphlet (Bill, 12/27/2026): a gift to paid Substack subscribers. Unlisted: not in the menus, the sitemap or search results.
+pages.push({
+  file: "claim.html",
+  unlisted: true,
+  title: "Claim Your Pamphlet | Bill Ryan",
+  description: "Paid subscribers: tell Bill where to mail your copy of Stillness & Strength.",
+  body: `<section class="wrap page-head">
+  ${scaleBar("Pamphlet No. 01")}
+  <h1>Claim your copy of Stillness &amp; Strength</h1>
+  <p class="lede">This pamphlet is a gift to paid subscribers of <em>Building the Rich Life</em>. Tell me where to send it, and I will put one in the mail.</p>
+</section>
+<div class="wrap">${form({
+    id: "claim", kind: "Pamphlet claim: Stillness and Strength",
+    heading: "Where should it go?",
+    intro: "One copy per subscriber, to addresses in the United States. Your address is used to mail the pamphlet and for nothing else.",
+    fields: [
+      { name: "name", label: "Your name", required: true },
+      { name: "email", label: "The email you subscribe with", type: "email", required: true },
+      { name: "street", label: "Street address", required: true },
+      { name: "unit", label: "Apartment or unit" },
+      { name: "city", label: "City", required: true },
+      { name: "state", label: "State", required: true },
+      { name: "zip", label: "ZIP code", required: true },
+    ],
+    button: "Send my copy",
+  })}</div>`,
+});
+
 // Links that leave the site open in a new tab (Bill, 11/15).
 const newTab = (html) => html.replace(/<a ((?:(?!target=)[^>])*?)href="(https?:\/\/(?!(?:www\.)?thebillryan\.com)[^"]+)"/g, '<a $1href="$2" target="_blank" rel="noopener"');
-for (const p of pages) writeFileSync(`${OUT}/${p.file}`, newTab(page(p)));
+const noIndex = (p, html) => (p.unlisted ? html.replace("</head>", '<meta name="robots" content="noindex">\n</head>') : html);
+for (const p of pages) writeFileSync(`${OUT}/${p.file}`, noIndex(p, newTab(page(p))));
 cpSync("assets", OUT, { recursive: true });
 // Sitemap and robots, so search engines find every page (12/10/2026).
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${ORIGIN}${cleanPath(p.file)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${pages.filter((p) => !p.unlisted).map((p) => `  <url><loc>${ORIGIN}${cleanPath(p.file)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);

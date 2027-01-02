@@ -37,6 +37,10 @@ export const lenses = [
 
 // Newest first. From the Chronicle; Digests are listed on the Letter page.
 export const pieces = [
+  { date: "2026-12-31", title: "Before You Resolve", dek: "Before you decide what to add, ask what you are building, and what it is doing to you.", lens: "The Interior", url: `${SUBSTACK}/p/before-you-resolve` },
+  { date: "2026-12-30", title: "Best of the Year", dek: "Ten essays from 2026, and the question that runs through all of them.", lens: "", url: `${SUBSTACK}/p/best-of-the-year` },
+  { date: "2026-12-25", title: "Thank You", dek: "A short note on Christmas morning.", lens: "The Interior", url: `${SUBSTACK}/p/thank-you` },
+  { date: "2026-12-24", title: "The Last Door", dek: "The gift was never behind the twenty-fourth door.", lens: "The Interior", url: `${SUBSTACK}/p/the-last-door` },
   { date: "2026-12-21", title: "A Place to Answer", dek: "The Bill Ryan app: one meditation each morning, one question, and a private place to answer it.", lens: "The Interior", url: `${SUBSTACK}/p/a-place-to-answer` },
   { date: "2026-12-15", title: "Broken, but Not for the Reason They Gave", dek: "The headline is right. The diagnosis is missing.", lens: "The Republic", url: `${SUBSTACK}/p/broken-but-not-for-the-reason-they` },
   { date: "2026-12-12", title: "Series Archive: Defining Better", dek: "What are you measuring better against?", lens: "The Interior", url: `${SUBSTACK}/p/series-archive-defining-better` },
@@ -59,6 +63,7 @@ export const pieces = [
 ];
 
 export const digests = [
+  { date: "2026-12-27", title: "The Bill Ryan Digest (12-27-2026)", dek: "A Place to Answer, The Last Door and Thank You; the drawings from The Architecture of Why begin; the Second Edition starts in February. Who had your full attention this week, and did they know it?", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-27-2026` },
   { date: "2026-12-20", title: "The Bill Ryan Digest (12-20-2026)", dek: "Broken, but Not for the Reason They Gave, The Quiet Suit Illustrated signed from the site, The Architecture of Why on January 5, and twenty doors open. What did you build this year that no one saw?", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-20-2026` },
   { date: "2026-12-13", title: "The Bill Ryan Digest (12-13-2026)", dek: "We Improve the Rooms Without Examining the Floor Plan, The Metrics Are the Metrics and Gratitude and the Desire to Improve close Defining Better, with the series archive, AOW's January 5 date and thirteen doors open. Before you plan next year's improvements, take stock of what you have already built.", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-13-2026` },
   { date: "2026-12-06", title: "The Bill Ryan Digest (12-06-2026)", dek: "Better Has No Meaning Without a Reference Point and Newness Was Not the Objective: the first two pieces of Defining Better, and six Advent doors open. Before the next new thing, what is it for?", url: `${SUBSTACK}/p/the-bill-ryan-digest-12-06-2026` },
@@ -89,6 +94,7 @@ export const bookGroups = [
     name: "Purpose and the interior life",
     books: [
       { cover: "covers/the-architecture-of-why-v2.jpg", title: "The Architecture of Why", sub: "Designing Purpose That Holds Under Pressure", year: null, color: null, line: "The third book of the Why trilogy: protecting your why with architecture.", forthcoming: true, work: "the-work.html" },
+      { cover: "covers/btrl-spring-edition.jpg", title: "Building the Rich Life: The Spring Edition", sub: "The Second Edition, one season at a time", year: null, color: null, line: "A new book for daily use: a meditation, one question, and one thing to do. Spring arrives in February 2027, and the other seasons follow.", forthcoming: true },
       { cover: "covers/the-fulfillment-curve.jpg", title: "The Fulfillment Curve", sub: "Reclaiming Peace in a World That Wants More", year: 2025, color: "#2C5D59", line: "Moving past achievement into alignment.", url: amazon("B0GJ5932C5") },
       { cover: "covers/building-the-rich-life.jpg", title: "Building the Rich Life", sub: "Daily Meditations for a Year of Meaning", year: 2025, color: "#787A42", line: "365 daily meditations on stillness, discernment, and intentional choice.", url: amazon("B0G4QLVD9X") },
       { cover: "covers/fix-your-why.jpg", title: "Fix Your Why", sub: "Creating Worthy Goals to Align Your Purpose", year: 2023, color: "#D1531F", line: "The first one. A systems approach to purpose, discipline, and aligned execution.", url: amazon("1961074079") },
@@ -147,7 +153,7 @@ export const talks = [
 ];
 
 export const pamphlets = [
-  { no: "01", title: "Stillness & Strength", sub: "Building a Life That Holds Under Pressure", status: "Printing now", color: "#4A5A3A" },
+  { no: "01", title: "Stillness & Strength", sub: "Building a Life That Holds Under Pressure", status: "Available", color: "#4A5A3A" },
   { no: "02", title: "The Program", sub: "From the Republic series", status: "In preparation", color: "#2D4556" },
 ];
 
@@ -200,3 +206,34 @@ export const qpQuestions = [
   ["What do citizens owe the future?", "Watching the campaign from her kitchen in Dayton, Ms. Kline changes Wednesday\u2019s lesson to one question: \u201cWhat do citizens owe the future?\u201d On election day a man in line says he votes \u201cbecause it\u2019s still ours.\u201d How would you answer her question for yourself?"],
   ["Your ceiling.", "All his life David is praised as mature and careful, until one night the word careful \u201cfelt like a ceiling.\u201d Has a compliment ever become a ceiling for you? What would it take to step past it?"],
 ];
+
+// LiveForward (12/30/2026). Every line is Bill's: "Introducing LiveForward" (10/15/2025), his mantra list, and his own notes on the Living Forward series page.
+export const liveForward = {
+  archive: `${SUBSTACK}/p/living-forward-the-complete-series`,
+  principles: [
+    ["Presence over perfection.", "Life is not a straight line. Live in the moment you have."],
+    ["Direction over regret.", "You cannot rewrite the past. You can only reframe it."],
+    ["Forgiveness over shame.", "Forgiveness, especially self-forgiveness, is a form of freedom."],
+  ],
+  lines: [
+    "The past is information, not identity.",
+    "Regret is a teacher, not a sentence.",
+    "Freedom begins in the letting go.",
+    "Caring, not carrying.",
+    "Live forward. Stand still.",
+    "You are not preparing to live. This is it.",
+  ],
+  essays: [
+    ["You Are Not Late", "Orientation begins when speed stops being the measure.", "living-forward-series-essay-1"],
+    ["Why Functioning Well Can Still Cost You", "The difference between operating smoothly and remaining intact.", "living-forward-series-essay-2"],
+    ["Misalignment Is Noisy", "Stress as signal, not failure.", "living-forward-series-essay-3"],
+    ["The Difference Between Effort and Fit", "Why trying harder often misses the point.", "living-forward-series-essay-4"],
+    ["Quiet Seasons Are Not Empty", "What integration looks like without spectacle.", "living-forward-series-essay-5"],
+    ["Arrival Without Applause", "Inhabiting who you have become.", "living-forward-series-essay-6"],
+    ["Choosing Without Certainty", "Discernment as practiced trust.", "living-forward-series-essay-7"],
+    ["Living Forward Explained", "Control and response; stance over prediction.", "living-forward-series-essay-8"],
+    ["Work That Compounds", "Contribution without performance.", "living-forward-series-essay-9"],
+    ["What You Leave Behind", "Standards, stewardship, and invisible legacy.", "living-forward-series-essay-10"],
+    ["Epilogue: From Performance to Inhabitation", "Why this work closes here, and what comes next.", "living-forward-series-epilogue"],
+  ],
+};

@@ -61,7 +61,7 @@
             openWork(true);
             return;
           }
-          status.textContent = "Thank you. Bill will reply by email."; status.classList.add("ok");
+          status.textContent = form.getAttribute("data-kind") === "AOW resources waitlist" ? "You are on the list. I will let you know when the drawings and worksheets open." : form.getAttribute("data-kind").indexOf("Pamphlet claim") === 0 ? "Thank you. Your pamphlet will be in the mail soon." : "Thank you. Bill will reply by email."; status.classList.add("ok");
         })
         .catch(function () { status.textContent = "That did not send. Please try again in a minute."; status.classList.add("err"); })
         .then(function () { submit.disabled = false; });

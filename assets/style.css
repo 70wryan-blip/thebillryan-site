@@ -90,6 +90,11 @@ main { display: grid; gap: 72px; padding: 56px 0 88px; }
 .cover-img.large { width: 220px; }
 @media (max-width: 400px) { .book .cover-img { width: 96px; } }
 
+/* Second Edition teaser on the home page (12/26) */
+.teaser-row { display: grid; grid-template-columns: 132px 1fr; gap: 24px; align-items: start; }
+.teaser-row > div { display: grid; gap: 14px; }
+@media (max-width: 400px) { .teaser-row { grid-template-columns: 96px 1fr; gap: 16px; } .teaser-row .cover-img { width: 96px; } }
+
 /* Doors */
 .doors { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
 .door { display: grid; gap: 6px; align-content: start; padding: 22px 20px 24px; text-decoration: none; border-left: 1px solid var(--rule); }
@@ -210,6 +215,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outl
 .p-cover { --book: #444; aspect-ratio: 11 / 17; background: var(--book); color: #F6F1E7; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; border-radius: 2px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45); }
 .p-no { font-family: var(--label); font-size: 0.6rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .p-cover .cover-title { font-size: 0.95rem; }
+.sample { margin: 8px 0; padding: 28px 30px; display: grid; gap: 14px; background: #FBFAF8; border: 1px solid var(--rule); border-radius: 6px; }
 .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; border-top: 1px solid var(--ink); }
 .rooms > div { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .rooms p { color: var(--ink-2); font-size: 1rem; }
@@ -224,6 +230,22 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outl
 .prose h2 { margin-top: 18px; }
 .beliefs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 .beliefs li { font-family: var(--display); font-size: 1.35rem; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+
+/* LiveForward (12/30/2026): the logo's own three colors */
+.lf-hero { display: grid; grid-template-columns: minmax(0, 446px) 1fr; gap: 56px; align-items: center; }
+.lf-hero > div { display: grid; gap: 22px; }
+.lf-logo { width: 100%; height: auto; }
+.lf-three { display: grid; grid-template-columns: repeat(3, 1fr); }
+.lf-three > div { display: grid; gap: 10px; align-content: start; padding: 30px 28px 34px; color: #1F262E; }
+.lf-three > div:nth-child(1) { background: #8BBFD5; }
+.lf-three > div:nth-child(2) { background: #C2E5DA; }
+.lf-three > div:nth-child(3) { background: #37404A; color: #F4F3EF; }
+.lf-three h2 { font-size: 1.55rem; }
+.lf-three p { font-size: 1.05rem; }
+.lf-ask > * { max-width: 760px; }
+.lf-q { font-family: var(--display); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25; text-wrap: balance; }
+.lf-series .piece { grid-template-columns: 1fr; }
+@media (max-width: 820px) { .lf-hero { grid-template-columns: 1fr; gap: 32px; } .lf-logo { max-width: 340px; } .lf-three { grid-template-columns: 1fr; } }
 
 /* Footer */
 .site-foot { border-top: 1px solid var(--ink); padding: 40px 0 28px; background: var(--paper-2); }
