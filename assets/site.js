@@ -30,7 +30,8 @@
   try { if (localStorage.getItem("aow-work") === "open") openWork(false); } catch (e) { /* storage blocked */ }
 
   // Forms post to /api/contact on the live site. Anywhere else (a preview), they explain instead.
-  var live = /(^|\.)thebillryan\.com$|\.vercel\.app$/.test(location.hostname);
+  // Vercel previews (*.vercel.app) count as previews: they do not have the email and database settings.
+  var live = /(^|\.)thebillryan\.com$/.test(location.hostname);
   document.querySelectorAll(".contact-form").forEach(function (form) {
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();

@@ -14,7 +14,7 @@ Static site for Bill Ryan. No framework and no dependencies: `node build.mjs` tu
    - `RESEND_API_KEY`: the Resend key for thebillryan
    - `CONTACT_TO`: the address that should receive form submissions
    - `CONTACT_FROM`: a sender on a verified Resend domain, such as `thebillryan.com <site@family.thebillryan.com>`
-4. Check the preview at the `.vercel.app` address and send a test through one form.
+4. Check the preview at the `.vercel.app` address. Forms there send nothing (The Work simply opens). After merging, send a test through one form on thebillryan.com.
 5. Domains: add `thebillryan.com` and `www.thebillryan.com` in Vercel. The registrar is **Network Solutions**. In its DNS settings, change only two records, using the exact values Vercel's domain card shows: the A record for `@` and the CNAME for `www`. Delete any old A or AAAA records for `@`. **Leave the MX and other email records alone**, because email for thebillryan.com runs on the same domain. Keep nameservers at Network Solutions. WordPress retires when the new site answers.
 
 Built 11/14/2026.
